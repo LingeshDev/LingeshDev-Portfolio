@@ -1,178 +1,251 @@
-/* =============================================
-   LINGESHWARAN G — PORTFOLIO MAIN JS
-   Modules: Nav · Scroll · Skills · Form
-   ============================================= */
-
+/* =========================================================
+   Lingeshwaran G · portfolio interactions
+   ========================================================= */
 'use strict';
 
-/* ─── 1. MOBILE NAV ─── */
-const navToggle = document.getElementById('nav-toggle');
-const navMobile = document.getElementById('nav-mobile');
-const closeLinks = document.querySelectorAll('[data-close]');
+{
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-function openMobileMenu() {
-  navMobile.classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeMobileMenu() {
-  navMobile.classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-if (navToggle) {
-  navToggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    navMobile.classList.contains('open') ? closeMobileMenu() : openMobileMenu();
-  });
-}
-
-closeLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
-
-// Close on outside click
-document.addEventListener('click', (e) => {
-  if (
-    navMobile &&
-    navMobile.classList.contains('open') &&
-    !navMobile.contains(e.target) &&
-    !navToggle.contains(e.target)
-  ) {
-    closeMobileMenu();
-  }
-});
-
-/* ─── 2. ACTIVE NAV LINK ON SCROLL ─── */
-const navLinks = document.querySelectorAll('.nav__link');
-const sections = document.querySelectorAll('section[id], div[id]');
-
-function setActiveLink() {
-  const scrollY = window.scrollY;
-
-  sections.forEach(section => {
-    const sectionTop    = section.offsetTop - 80;
-    const sectionBottom = sectionTop + section.offsetHeight;
-    const sectionId     = section.getAttribute('id');
-
-    if (scrollY >= sectionTop && scrollY < sectionBottom) {
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${sectionId}`) {
-          link.classList.add('active');
+  /* Wrap every word of an element in spans, keeping inner tags like <em>. */
+  const splitWords = (root, wrap) => {
+    let i = 0;
+    const walk = node => {
+      [...node.childNodes].forEach(child => {
+        if (child.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.append(document.createTextNode(part)); return; }
+            frag.append(wrap(part, i++));
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === 1) {
+          walk(child);
         }
       });
-    }
+    };
+    walk(root);
+    return i;
+  };
+
+  /* ---------- Hero: words rise in on load ---------- */
+  const heroTitle = $('[data-split]');
+  splitWords(heroTitle, (word, i) => {
+    const outer = document.createElement('span');
+    outer.className = 'w';
+    const inner = document.createElement('span');
+    inner.textContent = word;
+    inner.style.setProperty('--i', i);
+    outer.append(inner);
+    return outer;
   });
-}
+  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
 
-window.addEventListener('scroll', setActiveLink, { passive: true });
+  /* ---------- Light / dark theme (remembered) ---------- */
+  const themeBtn = $('#theme');
+  const themeTxt = $('.theme__txt', themeBtn);
+  const syncTheme = () => {
+    const light = document.documentElement.dataset.theme === 'light';
+    themeTxt.textContent = light ? 'Dark' : 'Light';
+    themeBtn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    $('meta[name="theme-color"]').setAttribute('content', light ? '#f1eee8' : '#0c0c0d');
+  };
+  themeBtn.addEventListener('click', () => {
+    const light = document.documentElement.dataset.theme !== 'light';
+    if (light) document.documentElement.dataset.theme = 'light';
+    else delete document.documentElement.dataset.theme;
+    try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch { /* storage blocked */ }
+    syncTheme();
+  });
+  syncTheme();
 
-/* ─── 3. HEADER SHADOW ON SCROLL ─── */
-const header = document.getElementById('header');
-
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 20) {
-    header.style.boxShadow = '0 4px 24px rgba(0,0,0,0.3)';
-  } else {
-    header.style.boxShadow = 'none';
+  /* Hero glow drifts gently with the pointer */
+  const glow = $('.glow');
+  if (fine && !reduced) {
+    addEventListener('pointermove', e => {
+      const x = (e.clientX / innerWidth - 0.5) * 60;
+      const y = (e.clientY / innerHeight - 0.5) * 60;
+      glow.style.transform = `translate(${x}px, ${y}px)`;
+    }, { passive: true });
   }
-}, { passive: true });
 
-/* ─── 4. SKILL BAR ANIMATION (Intersection Observer) ─── */
-const skillFills = document.querySelectorAll('.skill-card__fill');
+  /* ---------- Bengaluru clock ---------- */
+  const clocks = $$('[data-clock]');
+  const fmt = new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' });
+  const tickClock = () => { const t = fmt.format(new Date()); clocks.forEach(c => { c.textContent = t; }); };
+  tickClock();
+  setInterval(tickClock, 15000);
 
-function animateSkillBars(entries, observer) {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      skillFills.forEach(fill => {
-        const targetWidth = fill.getAttribute('data-width');
-        fill.style.width = targetWidth + '%';
-      });
-      observer.disconnect(); // Only animate once
+  /* ---------- Mobile menu ---------- */
+  const menuBtn = $('#menu-btn');
+  const menu = $('#menu');
+  const setMenu = open => {
+    menu.classList.toggle('open', open);
+    menu.setAttribute('aria-hidden', String(!open));
+    menuBtn.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('locked', open);
+  };
+  menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  /* ---------- Nav hides on scroll down, returns on scroll up ---------- */
+  const nav = $('#nav');
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (!menu.classList.contains('open')) nav.classList.toggle('hide', y > lastY && y > 200);
+    lastY = y;
+  }, { passive: true });
+
+  /* ---------- Reveal on scroll ---------- */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  $$('[data-reveal]').forEach(el => {
+    const sibs = $$(':scope > [data-reveal]', el.parentElement);
+    el.style.setProperty('--d', `${Math.min(sibs.indexOf(el), 5) * 80}ms`);
+    io.observe(el);
+  });
+
+  /* ---------- About statement lights up word by word ---------- */
+  const statement = $('[data-fill]');
+  const total = splitWords(statement, word => {
+    const s = document.createElement('span');
+    s.className = 'fw';
+    s.textContent = word;
+    return s;
+  });
+  const fillWords = $$('.fw', statement);
+
+  /* ---------- Count-up numbers ---------- */
+  const countIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      countIO.unobserve(e.target);
+      const el = e.target;
+      const to = +el.dataset.count;
+      if (reduced) return;
+      const t0 = performance.now();
+      const step = now => {
+        const p = Math.min((now - t0) / 1400, 1);
+        el.textContent = Math.round(to * (1 - (1 - p) ** 4)).toLocaleString('en-IN');
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.6 });
+  $$('[data-count]').forEach(el => countIO.observe(el));
+
+  /* ---------- Journey line + statement fill, driven by scroll ---------- */
+  const road = $('#road');
+  const stops = $$('li', road);
+  const onScroll = () => {
+    const vh = innerHeight;
+
+    // statement
+    const r = statement.getBoundingClientRect();
+    const p = Math.min(Math.max((vh * 0.85 - r.top) / (r.height + vh * 0.35), 0), 1);
+    const lit = reduced ? total : Math.round(p * total);
+    fillWords.forEach((w, i) => w.classList.toggle('on', i < lit));
+
+    // journey
+    const rr = road.getBoundingClientRect();
+    const mark = vh * 0.6;
+    const fill = Math.min(Math.max((mark - rr.top) / rr.height, 0), 1);
+    road.style.setProperty('--fill', `${fill * 100}%`);
+    stops.forEach(li => li.classList.toggle('on', li.getBoundingClientRect().top < mark));
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  /* ---------- Experience rows expand ---------- */
+  $$('.row__head').forEach(btn => btn.addEventListener('click', () => {
+    const row = btn.closest('.row');
+    const open = !row.classList.contains('open');
+    row.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+  }));
+
+  /* ---------- Off the clock: notes (hover on desktop, tap on phone) ---------- */
+  const notes = $$('.note');
+  const placeNote = n => {
+    n.classList.remove('edge-l', 'edge-r');
+    const r = n.getBoundingClientRect();
+    const mid = r.left + r.width / 2;
+    if (mid < 150) n.classList.add('edge-l');
+    else if (innerWidth - mid < 150) n.classList.add('edge-r');
+  };
+  notes.forEach(n => {
+    n.addEventListener('pointerenter', () => placeNote(n));
+    n.addEventListener('click', () => {
+      const show = !n.classList.contains('show');
+      notes.forEach(o => o.classList.remove('show'));
+      if (show) { placeNote(n); n.classList.add('show'); }
+    });
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.note')) notes.forEach(o => o.classList.remove('show')); });
+
+  /* ---------- Copy email ---------- */
+  const copy = $('#copy');
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(copy.dataset.copy);
+      copy.textContent = 'Copied ✓';
+    } catch {
+      copy.textContent = copy.dataset.copy;
+    }
+    copy.classList.add('ok');
+    setTimeout(() => { copy.textContent = 'Copy email'; copy.classList.remove('ok'); }, 2200);
+  });
+
+  /* ---------- Contact form (Formspree, stays on the page) ---------- */
+  const form = $('#form');
+  const send = $('#send');
+  const label = $('.send__label', send);
+  const status = $('#status');
+  const fields = $$('[required]', form);
+  fields.forEach(f => f.addEventListener('input', () => f.closest('.f').classList.remove('bad')));
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    let bad = null;
+    fields.forEach(f => {
+      const v = f.value.trim();
+      const ok = v && (f.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+      f.closest('.f').classList.toggle('bad', !ok);
+      if (!ok && !bad) bad = f;
+    });
+    status.className = 'form__status';
+    if (bad) {
+      status.textContent = bad.type === 'email' ? 'That email looks a little off.' : 'Just need a little more from you.';
+      bad.focus();
+      return;
+    }
+
+    send.classList.add('busy');
+    label.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error();
+      form.reset();
+      status.classList.add('ok');
+      status.textContent = 'Thanks! Your message is in. I\'ll reply within a day.';
+      label.textContent = 'Sent ✓';
+      setTimeout(() => { label.textContent = 'Send message'; }, 3000);
+    } catch {
+      status.textContent = 'Couldn\'t send right now. Please email hello.lingeshdev@gmail.com.';
+      label.textContent = 'Send message';
+    } finally {
+      send.classList.remove('busy');
     }
   });
 }
-
-const skillsGrid = document.querySelector('.skills-grid');
-if (skillsGrid) {
-  const skillObserver = new IntersectionObserver(animateSkillBars, {
-    threshold: 0.2,
-  });
-  skillObserver.observe(skillsGrid);
-}
-
-/* ─── 5. GENERAL SCROLL REVEAL (CSS class toggle) ─── */
-const revealElements = document.querySelectorAll(
-  '.section__tag, h2.section__title, .about__text, .about__cards, ' +
-  '.what-card, .skill-card, .project-card, .bi-card, ' +
-  '.cert-card, .ach-card, .edu-card, .timeline__item, ' +
-  '.hire-box, .contact-link, .contact-form-wrap'
-);
-
-// Add base transition style via JS so CSS stays clean
-revealElements.forEach((el, i) => {
-  el.style.opacity = '0';
-  el.style.transform = 'translateY(18px)';
-  el.style.transition = `opacity 0.5s ease ${(i % 6) * 0.07}s, transform 0.5s ease ${(i % 6) * 0.07}s`;
-});
-
-function revealOnScroll(entries) {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.style.opacity = '1';
-      entry.target.style.transform = 'translateY(0)';
-    }
-  });
-}
-
-const revealObserver = new IntersectionObserver(revealOnScroll, {
-  threshold: 0.12,
-  rootMargin: '0px 0px -40px 0px',
-});
-
-revealElements.forEach(el => revealObserver.observe(el));
-
-/* ─── 6. CONTACT FORM ─── */
-const contactForm   = document.getElementById('contact-form');
-const submitBtn     = document.getElementById('form-submit');
-
-if (contactForm) {
-  contactForm.addEventListener('submit', async (e) => {
-    // Formspree handles the actual submission (native POST)
-    // We just animate the button state
-    const originalText = submitBtn.textContent;
-
-    submitBtn.textContent = 'Sending...';
-    submitBtn.disabled    = true;
-    submitBtn.style.opacity = '0.7';
-
-    // Let native form submission happen after a brief UI delay
-    setTimeout(() => {
-      submitBtn.textContent   = '✓ Message Sent!';
-      submitBtn.style.background = '#3ecf8e';
-      submitBtn.style.opacity    = '1';
-
-      setTimeout(() => {
-        submitBtn.textContent     = originalText;
-        submitBtn.disabled        = false;
-        submitBtn.style.background = '';
-      }, 3000);
-    }, 800);
-  });
-}
-
-/* ─── 7. SMOOTH SCROLL POLYFILL (for older Safari) ─── */
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', (e) => {
-    const targetId = anchor.getAttribute('href');
-    if (targetId === '#') return;
-
-    const target = document.querySelector(targetId);
-    if (target) {
-      e.preventDefault();
-      const offset = parseInt(getComputedStyle(document.documentElement)
-        .getPropertyValue('--nav-h') || '60', 10);
-      const top = target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
-  });
-});
