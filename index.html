@@ -2,694 +2,838 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Lingeshwaran G — Data Analyst & AI/ML Professional. Power BI, Python, SQL, Machine Learning. Based in Bengaluru."/>
-  <title>Lingeshwaran G — Data Analyst & AI/ML</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Lingeshwaran G — Product & Data Professional, Bengaluru</title>
+  <meta name="description" content="Lingeshwaran G (LingeshDev) — Product Management Assistant at ArivuPro, Bengaluru. Product operations, data analytics, Power BI, Python, SQL and AI/ML. Builder of ArivuHub. MSc AI & ML at Christ University."/>
+  <meta name="keywords" content="Lingeshwaran G, LingeshDev, Product Operations, Product Analyst, Associate Product Manager, Business Analyst, Data Analyst, Power BI, Python, SQL, AI ML, Bengaluru, ArivuPro, ArivuHub"/>
+  <meta name="author" content="Lingeshwaran G"/>
+  <meta name="theme-color" content="#0d0d14"/>
+  <link rel="canonical" href="https://lingeshdev.netlify.app/"/>
+
+  <meta property="og:type" content="profile"/>
+  <meta property="og:title" content="Lingeshwaran G — Product & Data Professional"/>
+  <meta property="og:description" content="Product ops, analytics and AI/ML in Bengaluru. Built ArivuHub, supports 1,000+ LMS users, 50+ Power BI dashboards."/>
+  <meta property="og:url" content="https://lingeshdev.netlify.app/"/>
+  <meta name="twitter:card" content="summary"/>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0d14'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,Arial' font-weight='900' font-size='30' fill='%23ff6340'%3ELG%3C/text%3E%3C/svg%3E"/>
+
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="assets/css/styles.css"/>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Lingeshwaran G",
+    "alternateName": "LingeshDev",
+    "jobTitle": "Product Management Assistant",
+    "worksFor": { "@type": "Organization", "name": "ArivuPro Educational Consultants Pvt. Ltd." },
+    "address": { "@type": "PostalAddress", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "addressCountry": "IN" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Dhanalakshmi Srinivasan Institute of Technology" },
+      { "@type": "CollegeOrUniversity", "name": "Christ University" }
+    ],
+    "email": "mailto:hello.lingeshdev@gmail.com",
+    "url": "https://lingeshdev.netlify.app/",
+    "sameAs": ["https://www.linkedin.com/in/lingeshdev/", "https://github.com/LingeshDev"],
+    "knowsAbout": ["Product Operations", "Product Management", "Business Analytics", "Data Analytics", "Power BI", "Python", "SQL", "Machine Learning", "Deep Learning"]
+  }
+  </script>
 </head>
 <body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- ========== NAVBAR ========== -->
-  <header class="header" id="header">
-    <nav class="nav container">
-      <a href="#hero" class="nav__logo">Lingesh<em>Dev</em></a>
+  <!-- ===== NAV ===== -->
+  <header class="nav" id="nav">
+    <div class="wrap nav__in">
+      <a href="#top" class="logo" id="logo" aria-label="LingeshDev, back to top">Lingesh<em>Dev</em></a>
 
-      <ul class="nav__list" id="nav-menu">
-        <li><a href="#about"       class="nav__link">About</a></li>
-        <li><a href="#skills"      class="nav__link">Skills</a></li>
-        <li><a href="#experience"  class="nav__link">Experience</a></li>
-        <li><a href="#projects"    class="nav__link">Projects</a></li>
-        <li><a href="#contact"     class="nav__link">Contact</a></li>
-      </ul>
+      <nav class="nav__links" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#now">Now</a>
+        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
 
       <div class="nav__end">
-        <div class="nav__status">
-          <span class="nav__dot"></span>Open to work
-        </div>
-        <a href="#contact" class="btn btn--primary nav__cta">Hire Me</a>
-        <button class="nav__hamburger" id="nav-toggle" aria-label="Toggle menu">
-          <span></span><span></span><span></span>
+        <span class="status"><i></i>Open to work</span>
+        <a href="#contact" class="btn btn--sm btn--primary nav__cta">Let's talk</a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+          <span></span><span></span>
         </button>
       </div>
-    </nav>
-
-    <!-- Mobile dropdown -->
-    <div class="nav__mobile" id="nav-mobile">
-      <a href="#about"      class="nav__mobile-link" data-close>About</a>
-      <a href="#skills"     class="nav__mobile-link" data-close>Skills</a>
-      <a href="#experience" class="nav__mobile-link" data-close>Experience</a>
-      <a href="#projects"   class="nav__mobile-link" data-close>Projects</a>
-      <a href="#contact"    class="nav__mobile-link nav__mobile-cta" data-close>Hire Me →</a>
     </div>
   </header>
 
-  <main>
+  <!-- Mobile full-screen menu -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu__links" aria-label="Mobile">
+      <a href="#about"><small>01</small>About</a>
+      <a href="#now"><small>02</small>Now</a>
+      <a href="#work"><small>03</small>Work</a>
+      <a href="#projects"><small>04</small>Projects</a>
+      <a href="#skills"><small>05</small>Skills</a>
+      <a href="#journey"><small>06</small>Journey</a>
+      <a href="#contact"><small>07</small>Contact</a>
+    </nav>
+    <div class="menu__foot">
+      <a href="mailto:hello.lingeshdev@gmail.com">hello.lingeshdev@gmail.com</a>
+      <div class="menu__social">
+        <a href="https://www.linkedin.com/in/lingeshdev/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/LingeshDev" target="_blank" rel="noopener">GitHub</a>
+        <a href="assets/Lingeshwaran_G_CV.pdf" target="_blank" rel="noopener">CV</a>
+      </div>
+    </div>
+  </div>
 
-    <!-- ========== HERO ========== -->
-    <section class="hero" id="hero">
-      <div class="hero__bg">
-        <div class="hero__orb hero__orb--orange"></div>
-        <div class="hero__orb hero__orb--blue"></div>
-        <div class="hero__bolt" aria-hidden="true">⚡</div>
+  <main id="main">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="top">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="orb orb--a"></div>
+        <div class="orb orb--b"></div>
+        <div class="grid-lines"></div>
       </div>
 
-      <div class="container hero__inner">
-
-        <!-- LEFT: All text content -->
-        <div class="hero__left">
-          <div class="hero__chip">
-            <span class="hero__chip-badge">Available</span>
-            Open for Data &amp; AI/ML Roles
+      <div class="wrap hero__in">
+        <div class="hero__text">
+          <div class="chip reveal">
+            <span class="chip__badge">Available</span>
+            Product · Analytics · AI/ML roles
           </div>
 
-          <h1 class="hero__title">
-            Data Analyst<br>
-            <span class="hero__title--accent">&amp; AI/ML</span><br>
-            Professional
+          <h1 class="hero__title reveal">
+            <span class="line">Product</span>
+            <span class="line accent">&amp; Data</span>
+            <span class="line">Professional</span>
           </h1>
 
-          <p class="hero__desc">
-            Hi, I'm <strong>Lingeshwaran G</strong> — turning raw data into decisions.<br>
-            <strong>Power BI · Python · SQL · Machine Learning</strong><br>
-            Based in Bengaluru · Pursuing MSc AI&amp;ML at Christ University.
+          <p class="hero__rotator reveal" aria-live="polite">
+            I turn <span class="rot" id="rot">messy spreadsheets</span><br class="br-m">
+            into <span class="rot rot--b" id="rot2">systems that scale.</span>
           </p>
 
-          <div class="hero__actions">
-            <a href="#contact" class="btn btn--primary">Hire Me →</a>
-            <a href="#projects" class="btn btn--ghost">View Projects</a>
-          </div>
+          <p class="hero__desc reveal">
+            Hi, I'm <strong>Lingeshwaran G</strong>, a Computer Science grad who got curious about
+            <em>why</em> things break, not just <em>how</em> to code them. Today I run product operations at
+            <strong>ArivuPro</strong>, built <strong>ArivuHub</strong>, and study AI&nbsp;&amp;&nbsp;ML at
+            <strong>Christ University</strong>. Based in Bengaluru.
+          </p>
 
-          <div class="hero__stats">
-            <div class="stat">
-              <span class="stat__num">50<em>+</em></span>
-              <span class="stat__label">Power BI Dashboards</span>
-            </div>
-            <div class="stat">
-              <span class="stat__num">10K<em>+</em></span>
-              <span class="stat__label">LinkedIn Followers</span>
-            </div>
-            <div class="stat">
-              <span class="stat__num">3<em>+</em></span>
-              <span class="stat__label">ML Projects</span>
-            </div>
-            <div class="stat">
-              <span class="stat__num">1<em>+</em></span>
-              <span class="stat__label">Year Experience</span>
-            </div>
+          <div class="hero__actions reveal">
+            <a href="#contact" class="btn btn--primary magnetic">Let's talk <span class="arr">→</span></a>
+            <button class="btn btn--ghost magnetic" data-open="tldr">30-second summary</button>
+            <a href="assets/Lingeshwaran_G_CV.pdf" class="btn btn--link" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>Download CV
+            </a>
           </div>
         </div>
 
-        <!-- RIGHT: Clean minimal visual -->
-        <div class="hero__right">
-          <div class="hero__visual-dot"></div>
-          <div class="hero__visual-dot"></div>
-          <div class="hero__visual-dot"></div>
-          <div class="hero__visual-dot"></div>
-          <div class="hero__visual-sphere"></div>
-          <div class="hero__visual-ring hero__visual-ring--1"></div>
-          <div class="hero__visual-ring hero__visual-ring--2"></div>
-          <div class="hero__visual-ring hero__visual-ring--3"></div>
-          <div class="hero__visual-bolt" aria-hidden="true">⚡</div>
-        </div>
+        <!-- Visual: a little live "ops board" -->
+        <div class="board reveal" aria-hidden="true">
+          <div class="board__card board__main tilt">
+            <div class="board__head">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span>ArivuHub · exam board</span>
+              <span class="live"><i></i>live</span>
+            </div>
+            <ul class="board__rows">
+              <li><span>CA Final · Mock 3</span><b class="pill pill--ok">Published</b></li>
+              <li><span>CMA Inter · Paper 8</span><b class="pill pill--rev">In review</b></li>
+              <li><span>ACCA · FR Test</span><b class="pill pill--sch">Scheduled</b></li>
+              <li><span>CS Exec · Series 2</span><b class="pill pill--ok">Published</b></li>
+            </ul>
+            <div class="board__bar"><span style="--w:78%"></span></div>
+            <div class="board__foot"><span>Papers ready this week</span><b>78%</b></div>
+          </div>
 
+          <div class="board__card board__kpi float-a">
+            <small>Turnaround time</small>
+            <strong>−20%</strong>
+            <svg viewBox="0 0 120 40" class="spark"><path d="M2 8 L22 12 L40 10 L58 20 L76 22 L94 30 L118 34"/></svg>
+          </div>
+
+          <div class="board__card board__mini float-b">
+            <small>LMS users supported</small>
+            <strong>1,000+</strong>
+          </div>
+        </div>
       </div>
 
+      <div class="wrap">
+        <dl class="stats reveal">
+          <div class="stat"><dt><span class="count" data-to="1000">0</span><em>+</em></dt><dd>LMS users supported</dd></div>
+          <div class="stat"><dt>~<span class="count" data-to="20">0</span><em>%</em></dt><dd>Faster turnaround</dd></div>
+          <div class="stat"><dt><span class="count" data-to="50">0</span><em>+</em></dt><dd>Power BI dashboards</dd></div>
+          <div class="stat"><dt><span class="count" data-to="10">0</span>K<em>+</em></dt><dd>LinkedIn network</dd></div>
+        </dl>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="Scroll to About"><span></span></a>
     </section>
 
-    <!-- ========== LOGOS STRIP ========== -->
-    <div class="logos-strip">
-      <div class="container logos-strip__inner">
-        <span class="logos-strip__label">Certified by</span>
-        <div class="logos-strip__divider"></div>
-        <div class="logos-strip__row">
-          <span>Google</span>
-          <span>Microsoft</span>
-          <span>IBM</span>
-          <span>Cisco</span>
-          <span>Edureka</span>
-          <span>Great Learning</span>
-        </div>
+    <!-- ===== MARQUEE ===== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Product Operations</span><span>✦</span><span>Business Analytics</span><span>✦</span>
+        <span>Power BI</span><span>✦</span><span>Python</span><span>✦</span><span>SQL</span><span>✦</span>
+        <span>Machine Learning</span><span>✦</span><span>Workflow Design</span><span>✦</span><span>Next.js + Supabase</span><span>✦</span>
+        <span>Product Operations</span><span>✦</span><span>Business Analytics</span><span>✦</span>
+        <span>Power BI</span><span>✦</span><span>Python</span><span>✦</span><span>SQL</span><span>✦</span>
+        <span>Machine Learning</span><span>✦</span><span>Workflow Design</span><span>✦</span><span>Next.js + Supabase</span><span>✦</span>
       </div>
     </div>
 
-    <!-- ========== ABOUT ========== -->
+    <!-- ===== ABOUT ===== -->
     <section class="section" id="about">
-      <div class="container">
-        <span class="section__tag">About Me</span>
-        <h2 class="section__title">Data-driven.<br>Detail-obsessed.</h2>
+      <div class="wrap">
+        <p class="tag reveal">About me</p>
+        <h2 class="title reveal">Started with code.<br>Stayed for the <span class="accent">why.</span></h2>
 
-        <div class="about__grid">
-          <div class="about__text">
-            <p>I'm <strong>Lingeshwaran G</strong>, a Data Analyst and aspiring AI/ML professional based in Bengaluru. I specialize in turning messy datasets into clear, interactive dashboards and predictive models that drive real decisions.</p>
-            <p>Currently working as a <strong>Product Management Assistant</strong> at ArivuPro Educational Consultants while pursuing my <strong>MSc in Artificial Intelligence and Machine Learning</strong> at Christ University — bridging analytics with intelligent systems.</p>
-            <p>I've built <strong>50+ Power BI dashboards</strong> across HR, finance, sports, and music. As an active <strong>LinkedIn creator</strong>, I've grown a community of <strong>10,000+ data professionals</strong> by sharing daily insights for 100+ consecutive days.</p>
-            <div class="pills">
-              <span class="pill">Data Analytics</span>
-              <span class="pill">Power BI</span>
-              <span class="pill">Python</span>
-              <span class="pill">SQL</span>
-              <span class="pill">Machine Learning</span>
-              <span class="pill">Tableau</span>
-              <span class="pill">Data Visualization</span>
-              <span class="pill">AI / ML</span>
-              <span class="pill">A/B Testing</span>
-            </div>
+        <div class="about">
+          <div class="about__story reveal">
+            <p>My journey began with a <strong>B.E. in Computer Science</strong>, where I fell for programming,
+              problem-solving and anything shiny and new in tech. Somewhere along the way I realised I cared just as much about
+              <strong>how businesses run, how products get built and how teams work together</strong>.</p>
+            <p>So I moved towards the place where technology, product thinking, operations and analytics meet.
+              In Bengaluru I work with Product, Academics, faculty, evaluators and Support teams, turning
+              <strong>scattered spreadsheets, emails and chat threads into organised, trackable systems</strong>.</p>
+            <p>I like owning things end to end, learning by doing, and leaving every process a little cleaner than I found it.
+              <span class="aside">(Also: I'm the person who renames the "final_FINAL_v3.xlsx" file. You're welcome.)</span></p>
           </div>
 
-          <div class="about__cards">
-            <div class="edu-card">
-              <div class="edu-card__year">Apr 2026 — Apr 2028 · Pursuing</div>
-              <div class="edu-card__degree">MSc in Artificial Intelligence &amp; Machine Learning</div>
-              <div class="edu-card__school">Christ University, Bengaluru</div>
-              <span class="edu-card__badge">🎓 Online Degree</span>
-            </div>
-            <div class="edu-card">
-              <div class="edu-card__year">Sept 2020 — Jun 2024 · Graduated</div>
-              <div class="edu-card__degree">B.E. in Computer Science &amp; Engineering</div>
-              <div class="edu-card__school">Dhanalakshmi Srinivasan Institute of Technology, Trichy</div>
-              <span class="edu-card__badge">📊 CGPA: 8.08</span>
-            </div>
+          <div class="pillars">
+            <article class="pillar reveal spot">
+              <span class="pillar__n">01</span>
+              <h3>Product</h3>
+              <p>Workflows, user requirements, product quality and the internal systems people rely on every day.</p>
+            </article>
+            <article class="pillar reveal spot">
+              <span class="pillar__n">02</span>
+              <h3>Operations</h3>
+              <p>Coordinating people, running processes, chasing deadlines and making execution boringly reliable.</p>
+            </article>
+            <article class="pillar reveal spot">
+              <span class="pillar__n">03</span>
+              <h3>Analytics &amp; Tech</h3>
+              <p>Python, SQL, Power BI and ML to understand problems, then building practical tools to fix them.</p>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ========== WHAT I DO ========== -->
-    <div class="section section--alt" id="whatido">
-      <div class="container">
-        <span class="section__tag">What I Do</span>
-        <h2 class="section__title">Plug data into decisions</h2>
-
-        <div class="what-grid">
-          <div class="what-card">
-            <div class="what-card__icon">📊</div>
-            <h3 class="what-card__title">BI &amp; Dashboards</h3>
-            <p class="what-card__desc">50+ Power BI and Tableau dashboards with DAX, drill-through, and slicers across HR, finance, and operations.</p>
+    <!-- ===== NOW ===== -->
+    <section class="section section--alt" id="now">
+      <div class="wrap">
+        <div class="head-row">
+          <div>
+            <p class="tag reveal">/now</p>
+            <h2 class="title reveal">What I'm up to <span class="accent">right now</span></h2>
           </div>
-          <div class="what-card">
-            <div class="what-card__icon">🐍</div>
-            <h3 class="what-card__title">Data Analysis &amp; EDA</h3>
-            <p class="what-card__desc">End-to-end exploratory analysis using Python, Pandas, and SQL — raw wrangling to statistically-sound insights.</p>
-          </div>
-          <div class="what-card">
-            <div class="what-card__icon">🤖</div>
-            <h3 class="what-card__title">Machine Learning</h3>
-            <p class="what-card__desc">Classification, clustering, CNNs, and computer vision systems with TensorFlow, Keras, and OpenCV.</p>
-          </div>
-          <div class="what-card">
-            <div class="what-card__icon">🔍</div>
-            <h3 class="what-card__title">Data Cleaning &amp; Modeling</h3>
-            <p class="what-card__desc">Transforming inconsistent datasets into clean, structured, analysis-ready models with proper schema design.</p>
-          </div>
-          <div class="what-card">
-            <div class="what-card__icon">📈</div>
-            <h3 class="what-card__title">Reporting &amp; Storytelling</h3>
-            <p class="what-card__desc">Translating technical findings into business-language insights for stakeholders and leadership decks.</p>
-          </div>
-          <div class="what-card">
-            <div class="what-card__icon">⚙️</div>
-            <h3 class="what-card__title">Product &amp; Operations</h3>
-            <p class="what-card__desc">LMS management, workflow automation, quality control, and data-backed ops in cross-functional teams.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ========== SKILLS ========== -->
-    <section class="section" id="skills">
-      <div class="container">
-        <span class="section__tag">Technical Skills</span>
-        <h2 class="section__title">Tools &amp; Technologies</h2>
-        <p class="section__desc">12 core tools I use daily across data, ML, and AI workflows.</p>
-
-        <div class="skills-grid">
-          <div class="skill-card">
-            <span class="skill-card__icon">📊</span>
-            <div class="skill-card__name">Power BI</div>
-            <div class="skill-card__sub">DAX · Data Modeling · Slicers</div>
-            <div class="skill-card__bar"><div class="skill-card__fill" data-width="95"></div></div>
-          </div>
-          <div class="skill-card">
-            <span class="skill-card__icon">📋</span>
-            <div class="skill-card__name">Excel</div>
-            <div class="skill-card__sub">Pivot · Formulas · Charts</div>
-            <div class="skill-card__bar"><div class="skill-card__fill" data-width="88"></div></div>
-          </div>
-          <div class="skill-card">
-            <span class="skill-card__icon">🗄️</span>
-            <div class="skill-card__name">SQL</div>
-            <div class="skill-card__sub">Joins · Aggregations · Subqueries</div>
-            <div class="skill-card__bar"><div class="skill-card__fill" data-width="85"></div></div>
-          </div>
-          <div class="skill-card">
-            <span class="skill-card__icon">🐍</span>
-            <div class="skill-card__name">Python</div>
-            <div class="skill-card__sub">Pandas · NumPy · Scikit-learn</div>
-            <div class="skill-card__bar"><div class="skill-card__fill" data-width="78"></div></div>
-          </div>
-          <div class="skill-card">
-            <span class="skill-card__icon">📉</span>
-            <div class="skill-card__name">Tableau</div>
-            <div class="skill-card__sub">Dashboards · Data Stories</div>
-            <div class="skill-card__bar"><div class="skill-card__fill" data-width="72"></div></div>
-          </div>
-          <div class="skill-card">
-            <span class="skill-card__icon">🤖</span>
-            <div class="skill-card__name">TensorFlow / Keras</div>
-            <div class="skill-card__sub">Deep Learning · CNN · Model Training</div>
-            <div class="skill-card__bar"><div class="skill-card__fill" data-width="68"></div></div>
-          </div>
-          <div class="skill-card">
-            <span class="skill-card__icon">👁️</span>
-            <div class="skill-card__name">OpenCV</div>
-            <div class="skill-card__sub">Computer Vision · Eye Tracking</div>
-            <div class="skill-card__bar"><div class="skill-card__fill" data-width="65"></div></div>
-          </div>
-          <div class="skill-card">
-            <span class="skill-card__icon">⚙️</span>
-            <div class="skill-card__name">Scikit-learn</div>
-            <div class="skill-card__sub">Classification · Clustering · Pipelines</div>
-            <div class="skill-card__bar"><div class="skill-card__fill" data-width="72"></div></div>
-          </div>
-          <div class="skill-card">
-            <span class="skill-card__icon">🧠</span>
-            <div class="skill-card__name">NLP / LLMs</div>
-            <div class="skill-card__sub">Text Processing · Transformers · Basics</div>
-            <div class="skill-card__bar"><div class="skill-card__fill" data-width="55"></div></div>
-          </div>
-          <div class="skill-card">
-            <span class="skill-card__icon">📦</span>
-            <div class="skill-card__name">Pandas &amp; NumPy</div>
-            <div class="skill-card__sub">Data Wrangling · EDA · Preprocessing</div>
-            <div class="skill-card__bar"><div class="skill-card__fill" data-width="82"></div></div>
-          </div>
-          <div class="skill-card">
-            <span class="skill-card__icon">🌐</span>
-            <div class="skill-card__name">APIs &amp; Web Scraping</div>
-            <div class="skill-card__sub">REST · BeautifulSoup · Automation</div>
-            <div class="skill-card__bar"><div class="skill-card__fill" data-width="70"></div></div>
-          </div>
-          <div class="skill-card">
-            <span class="skill-card__icon">🐙</span>
-            <div class="skill-card__name">Git &amp; GitHub</div>
-            <div class="skill-card__sub">Version Control · Collaboration</div>
-            <div class="skill-card__bar"><div class="skill-card__fill" data-width="75"></div></div>
-          </div>
+          <p class="updated reveal"><i></i>Updated December 2026</p>
         </div>
 
-        <div class="tools-row">
-          <span class="tools-row__label">Also use</span>
-          <div class="tools-row__tags">
-            <span class="tool-tag">Google Colab</span>
-            <span class="tool-tag">Jupyter Notebook</span>
-            <span class="tool-tag">Seaborn</span>
-            <span class="tool-tag">Matplotlib</span>
-            <span class="tool-tag">K-Means Clustering</span>
-            <span class="tool-tag">A/B Testing</span>
-            <span class="tool-tag">Data Modeling</span>
-            <span class="tool-tag">Feature Engineering</span>
-          </div>
+        <div class="now">
+          <article class="now__card now__card--wide reveal spot">
+            <span class="now__label">Working</span>
+            <h3>Product Management Assistant at ArivuPro</h3>
+            <p>In the Product Development team of an edtech company preparing students for CA, CMA, CS, ACCA and CMA USA.
+              I run LMS and exam operations, fix what students report, and coordinate two test-series interns.</p>
+          </article>
+          <article class="now__card reveal spot">
+            <span class="now__label">Building</span>
+            <h3>ArivuHub</h3>
+            <p>Our internal exam-operations platform, now used in Mock Test Masters and Residential Rankers workflows.</p>
+          </article>
+          <article class="now__card reveal spot">
+            <span class="now__label">Studying</span>
+            <h3>MSc in AI &amp; ML</h3>
+            <p>Christ University, Bengaluru. Year one of two. Weekends now include gradient descent.</p>
+          </article>
+          <article class="now__card reveal spot">
+            <span class="now__label">Looking for</span>
+            <h3>My next product role</h3>
+            <p>Product Ops, Product Analyst, APM, Business Analyst or Business Ops, ideally with cross-functional teams.</p>
+          </article>
+          <article class="now__card reveal spot">
+            <span class="now__label">Off duty</span>
+            <h3>F1, guitar &amp; bike rides</h3>
+            <p>Watching race strategy unfold, learning songs slowly, and finding new coffee spots around Bengaluru.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ========== EXPERIENCE ========== -->
-    <div class="section section--alt" id="experience">
-      <div class="container">
-        <span class="section__tag">Experience</span>
-        <h2 class="section__title">Where I've worked</h2>
+    <!-- ===== EXPERIENCE ===== -->
+    <section class="section" id="work">
+      <div class="wrap">
+        <p class="tag reveal">Experience</p>
+        <h2 class="title reveal">Where I've <span class="accent">worked</span></h2>
 
-        <div class="timeline">
+        <div class="jobs">
+          <article class="job reveal">
+            <div class="job__side">
+              <span class="job__when">Aug 2025 — Present</span>
+              <span class="job__where">Bengaluru, IN</span>
+              <span class="job__badge"><i></i>Current</span>
+            </div>
+            <div class="job__card spot">
+              <h3 class="job__role">Product Management Assistant</h3>
+              <p class="job__co">ArivuPro Educational Consultants Pvt. Ltd. · Product Development team</p>
 
-          <div class="timeline__item">
-            <div class="timeline__meta">
-              <strong>Current Role</strong>
-              Aug 2025 — Present<br>Bengaluru, IN
-            </div>
-            <div class="timeline__line">
-              <div class="timeline__dot"></div>
-            </div>
-            <div class="timeline__body">
-              <div class="exp-card">
-                <h3 class="exp-card__role">Product Management Assistant</h3>
-                <div class="exp-card__company">ArivuPro Educational Consultants Pvt Ltd</div>
-                <ul class="exp-card__list">
-                  <li>Administered backend LMS, streamlining content delivery and operational workflows.</li>
-                  <li>Managed product processes end-to-end — QA to coordinating between tech and business teams.</li>
-                  <li>Optimized reporting dashboards to track product performance and team productivity.</li>
-                  <li>Collaborated cross-functionally with sales and academic teams to resolve operational bottlenecks.</li>
-                  <li>Improved student experience through structured product operations and data-driven iteration.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="timeline__item">
-            <div class="timeline__meta">
-              <strong>Internship</strong>
-              Feb 2024 — May 2024<br>Chennai, IN
-            </div>
-            <div class="timeline__line">
-              <div class="timeline__dot"></div>
-            </div>
-            <div class="timeline__body">
-              <div class="exp-card">
-                <h3 class="exp-card__role">Data Science Intern</h3>
-                <div class="exp-card__company">Shiash Info Solutions Pvt Ltd</div>
-                <ul class="exp-card__list">
-                  <li>Performed comprehensive EDA using Python and SQL to surface actionable business insights.</li>
-                  <li>Built and evaluated ML models — including a churn prediction use case — using Scikit-learn.</li>
-                  <li>Designed interactive Power BI dashboards to support leadership decision-making.</li>
-                  <li>Automated repetitive reporting tasks, significantly cutting analysis turnaround time.</li>
-                  <li>Presented technical findings to stakeholders as clear, actionable business recommendations.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- ========== PROJECTS ========== -->
-    <section class="section" id="projects">
-      <div class="container">
-        <span class="section__tag">Projects</span>
-        <h2 class="section__title">Things I've built</h2>
-        <p class="section__desc">ML systems, data pipelines, and end-to-end analytical solutions.</p>
-
-        <div class="projects-grid">
-          <a href="https://github.com/LingeshDev/Customer-Segmentation-Analysis" target="_blank" rel="noopener" class="project-card">
-            <div class="project-card__top">
-              <div class="project-card__glow"></div>
-              <span class="project-card__emoji">🎯</span>
-            </div>
-            <div class="project-card__body">
-              <div class="project-card__tags">
-                <span class="ptag">Python</span>
-                <span class="ptag">K-Means</span>
-                <span class="ptag">Power BI</span>
-              </div>
-              <h3 class="project-card__title">Customer Segmentation using K-Means Clustering</h3>
-              <p class="project-card__desc">Segmented mall customers by spending behavior. EDA in Colab, cluster visualization with elbow &amp; pair plots, capped with an interactive Power BI dashboard.</p>
-              <span class="project-card__link">View on GitHub →</span>
-            </div>
-          </a>
-
-          <a href="https://github.com/LingeshDev/Driver-Drowsiness-Detection-Master" target="_blank" rel="noopener" class="project-card">
-            <div class="project-card__top">
-              <div class="project-card__glow"></div>
-              <span class="project-card__emoji">👁️</span>
-            </div>
-            <div class="project-card__body">
-              <div class="project-card__tags">
-                <span class="ptag">OpenCV</span>
-                <span class="ptag">TensorFlow</span>
-                <span class="ptag">CNN</span>
-              </div>
-              <h3 class="project-card__title">Driver Drowsiness Detection System</h3>
-              <p class="project-card__desc">Real-time fatigue detection via CNN and facial landmark tracking. Monitors eye movements with OpenCV — designed for real-world deployment.</p>
-              <span class="project-card__link">View on GitHub →</span>
-            </div>
-          </a>
-
-          <a href="https://github.com/LingeshDev/FAKE-PROFILE-IDENTIFICATION-IN-SOCIAL-NETWORK" target="_blank" rel="noopener" class="project-card">
-            <div class="project-card__top">
-              <div class="project-card__glow"></div>
-              <span class="project-card__emoji">🔐</span>
-            </div>
-            <div class="project-card__body">
-              <div class="project-card__tags">
-                <span class="ptag">Python</span>
-                <span class="ptag">ML</span>
-                <span class="ptag">Classification</span>
-              </div>
-              <h3 class="project-card__title">Fake Profile Identification in Social Networks</h3>
-              <p class="project-card__desc">ML classifier detecting fake social accounts by analyzing behavioral patterns, metadata, and activity signals to flag suspicious profiles.</p>
-              <span class="project-card__link">View on GitHub →</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== POWER BI ========== -->
-    <div class="section section--alt" id="powerbi">
-      <div class="container">
-        <span class="section__tag">Power BI</span>
-        <h2 class="section__title">50+ Dashboards shipped</h2>
-
-        <div class="bi-showcase">
-          <div class="bi-showcase__left">
-            <div class="bi-showcase__num">50<em>+</em></div>
-            <p class="bi-showcase__desc">Interactive dashboards across HR, sales, finance, F1 racing, and Spotify — each with DAX, drill-throughs, and dynamic slicers for real decision-making.</p>
-          </div>
-          <div class="bi-showcase__right">
-            <a href="https://github.com/LingeshDev/F1-BI-Dashboard-Project" target="_blank" rel="noopener" class="bi-card">
-              <span class="bi-card__icon">🏎️</span>
-              <div class="bi-card__info">
-                <div class="bi-card__title">F1 Analytics Dashboard</div>
-                <div class="bi-card__sub">Race performance · Driver standings · Lap times</div>
-              </div>
-              <span class="bi-card__tag">Power BI</span>
-            </a>
-            <a href="https://github.com/LingeshDev/PowerBi-/blob/main/Spotify_Dashboard.pbix" target="_blank" rel="noopener" class="bi-card">
-              <span class="bi-card__icon">🎵</span>
-              <div class="bi-card__info">
-                <div class="bi-card__title">Spotify Listening Dashboard</div>
-                <div class="bi-card__sub">Music trends · Top artists · Habits</div>
-              </div>
-              <span class="bi-card__tag">Power BI</span>
-            </a>
-            <a href="https://github.com/LingeshDev/PowerBi-" target="_blank" rel="noopener" class="bi-card">
-              <span class="bi-card__icon">👥</span>
-              <div class="bi-card__info">
-                <div class="bi-card__title">HR Analytics Dashboard</div>
-                <div class="bi-card__sub">Attrition · Headcount · Performance</div>
-              </div>
-              <span class="bi-card__tag">Power BI</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ========== CERTIFICATIONS ========== -->
-    <section class="section" id="certifications">
-      <div class="container">
-        <span class="section__tag">Credentials</span>
-        <h2 class="section__title">Certifications</h2>
-        <p class="section__desc">Click any certificate to view the original credential.</p>
-
-        <div class="certs-grid">
-          <a href="https://drive.google.com/file/d/1CqFyucG2Li_cTJP7AX7WGjWk0pVPkAVj/view" target="_blank" rel="noopener" class="cert-card">
-            <div class="cert-card__icon">🟡</div>
-            <div class="cert-card__info">
-              <div class="cert-card__name">Google Data Analytics Professional Certificate</div>
-              <div class="cert-card__issuer">Google</div>
-            </div>
-            <span class="cert-card__arrow">↗</span>
-          </a>
-          <a href="https://drive.google.com/file/d/1t85BZEUlGVR7INtJMB07_9Yg1Jd0eh1-/view" target="_blank" rel="noopener" class="cert-card">
-            <div class="cert-card__icon">🔷</div>
-            <div class="cert-card__info">
-              <div class="cert-card__name">Data Analysis and Visualization with Power BI</div>
-              <div class="cert-card__issuer">Microsoft</div>
-            </div>
-            <span class="cert-card__arrow">↗</span>
-          </a>
-          <a href="https://www.life-global.org/certificate/c3277e87-bddb-49ca-b136-424870aa60a0" target="_blank" rel="noopener" class="cert-card">
-            <div class="cert-card__icon">🔵</div>
-            <div class="cert-card__info">
-              <div class="cert-card__name">Data Analysis with Python</div>
-              <div class="cert-card__issuer">IBM</div>
-            </div>
-            <span class="cert-card__arrow">↗</span>
-          </a>
-          <a href="#" class="cert-card">
-            <div class="cert-card__icon">🌐</div>
-            <div class="cert-card__info">
-              <div class="cert-card__name">CCNA: Introduction to Networks</div>
-              <div class="cert-card__issuer">Cisco Networking</div>
-            </div>
-            <span class="cert-card__arrow">↗</span>
-          </a>
-          <a href="#" class="cert-card">
-            <div class="cert-card__icon">📚</div>
-            <div class="cert-card__info">
-              <div class="cert-card__name">Big Data Certification</div>
-              <div class="cert-card__issuer">Edureka</div>
-            </div>
-            <span class="cert-card__arrow">↗</span>
-          </a>
-          <a href="#" class="cert-card">
-            <div class="cert-card__icon">🎓</div>
-            <div class="cert-card__info">
-              <div class="cert-card__name">Python for Data Analysis</div>
-              <div class="cert-card__issuer">Great Learning</div>
-            </div>
-            <span class="cert-card__arrow">↗</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== ACHIEVEMENTS ========== -->
-    <div class="section section--alt" id="achievements">
-      <div class="container">
-        <span class="section__tag">Achievements</span>
-        <h2 class="section__title">By the numbers</h2>
-
-        <div class="ach-grid">
-          <div class="ach-card">
-            <div class="ach-card__num">50+</div>
-            <div class="ach-card__title">Power BI Dashboards</div>
-            <p class="ach-card__desc">50+ interactive dashboards across HR, sales, finance, F1, and Spotify with DAX, drill-through, and dynamic slicers.</p>
-          </div>
-          <div class="ach-card">
-            <div class="ach-card__num">10K+</div>
-            <div class="ach-card__title">LinkedIn Community</div>
-            <p class="ach-card__desc">Grew to 10,000+ LinkedIn followers posting data-related content consistently for 100+ consecutive days.</p>
-          </div>
-          <div class="ach-card">
-            <div class="ach-card__num">🏆</div>
-            <div class="ach-card__title">Top Performer — Data Science Internship</div>
-            <p class="ach-card__desc">Recognized at Shiash Info Solutions for outstanding ML contributions, analytical delivery, and stakeholder presentations.</p>
-          </div>
-          <div class="ach-card">
-            <div class="ach-card__num">6+</div>
-            <div class="ach-card__title">Industry Certifications</div>
-            <p class="ach-card__desc">Certified by Google, Microsoft, IBM, Cisco, Edureka, and Great Learning across analytics, Power BI, Python, and big data.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ========== CONTACT ========== -->
-    <section class="section" id="contact">
-      <div class="container">
-        <span class="section__tag">Contact</span>
-        <h2 class="section__title">Let's build something together</h2>
-
-        <div class="contact-grid">
-
-          <!-- Left: Hire info -->
-          <div class="contact-left">
-            <div class="hire-box">
-              <div class="hire-box__top">
-                <h3 class="hire-box__heading">Open to Work</h3>
-                <span class="hire-box__dot"></span>
-              </div>
-              <p class="hire-box__desc">Actively seeking roles in Data Analytics, BI, and AI/ML. Here's what I'm looking for:</p>
-              <ul class="hire-list">
-                <li>Data Analyst / Business Analyst roles</li>
-                <li>Power BI / Tableau Developer positions</li>
-                <li>ML / AI Engineer opportunities</li>
-                <li>Data Science (full-time or contract)</li>
-                <li>Remote, hybrid, or Bengaluru-based</li>
+              <ul class="job__wins">
+                <li><b>1,000+</b><span>users on the LMS data and content workflows I manage: validation, quality checks and reporting</span></li>
+                <li><b>~20%</b><span>faster turnaround after standardising processes across Product, Tech, Academics and Ops</span></li>
+                <li><b>ArivuHub</b><span>designed and built an internal platform that automates exam scheduling, paper ingestion and tracking</span></li>
               </ul>
-              <div class="hire-box__actions">
-                <a href="mailto:hello.lingeshdev@gmail.com" class="btn btn--primary">✉ Email Me</a>
-                <a href="https://linkedin.com/in/lingeshdev/" target="_blank" rel="noopener" class="btn btn--ghost">LinkedIn →</a>
+
+              <div class="acc">
+                <details>
+                  <summary>Product operations &amp; LMS</summary>
+                  <ul>
+                    <li>Run backend LMS operations and exam workflows: test-series uploads, question-paper verification, answer-key validation, mark-scheme checks and publishing.</li>
+                    <li>Make sure papers, solutions, marks allocation and exam configurations line up before anything goes live.</li>
+                  </ul>
+                </details>
+                <details>
+                  <summary>Quality &amp; issue resolution</summary>
+                  <ul>
+                    <li>Investigate student-reported issues such as paper discrepancies, wrong answer options and marking concerns.</li>
+                    <li>Find root causes with Academics and Support, then ship and communicate the fix.</li>
+                  </ul>
+                </details>
+                <details>
+                  <summary>Mock Test Masters &amp; exam operations</summary>
+                  <ul>
+                    <li>Coordinate exam operations for CA, CMA, CS, ACCA and CMA USA programmes.</li>
+                    <li>Manage paper collection, faculty follow-ups, external evaluators, evaluation workflows and publishing schedules with structured trackers.</li>
+                  </ul>
+                </details>
+                <details>
+                  <summary>Team coordination &amp; ownership</summary>
+                  <ul>
+                    <li>Train interns and new team members on operational workflows.</li>
+                    <li>Coordinate two test-series interns, including work allocation and leave approvals.</li>
+                  </ul>
+                </details>
+                <details>
+                  <summary>Process improvement</summary>
+                  <ul>
+                    <li>Replaced scattered spreadsheets, emails and manual follow-ups with structured, transparent workflows.</li>
+                    <li>Helped cut operational turnaround time by about 20%.</li>
+                  </ul>
+                </details>
+              </div>
+
+              <div class="tags">
+                <span>Product Ops</span><span>LMS</span><span>QA</span><span>Stakeholder Mgmt</span><span>Next.js</span><span>Supabase</span>
               </div>
             </div>
+          </article>
 
-            <div class="contact-links">
-              <a href="mailto:hello.lingeshdev@gmail.com" class="contact-link">
-                <span class="contact-link__icon">✉️</span>
-                <div class="contact-link__info">
-                  <span class="contact-link__label">Email</span>
-                  <span class="contact-link__val">hello.lingeshdev@gmail.com</span>
+          <article class="job reveal">
+            <div class="job__side">
+              <span class="job__when">Mar 2024 — May 2024</span>
+              <span class="job__where">Chennai, TN</span>
+              <span class="job__badge job__badge--muted">Internship</span>
+            </div>
+            <div class="job__card spot">
+              <h3 class="job__role">Data Science Intern</h3>
+              <p class="job__co">Shiash Info Solutions Pvt. Ltd.</p>
+              <ul class="job__list">
+                <li>Built a <strong>churn prediction model</strong> in Python (Scikit-learn, Pandas) that flagged at-risk customer segments and informed retention strategy.</li>
+                <li>Ran <strong>EDA</strong> on multiple datasets with Python and SQL to surface trends, anomalies and business-relevant patterns.</li>
+                <li>Engineered features and evaluated models with <strong>precision, recall and F1</strong>, explaining results to non-technical teams.</li>
+              </ul>
+              <div class="tags">
+                <span>Python</span><span>Scikit-learn</span><span>Pandas</span><span>SQL</span><span>EDA</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section class="section section--alt" id="projects">
+      <div class="wrap">
+        <p class="tag reveal">Projects</p>
+        <h2 class="title reveal">Things I've <span class="accent">built</span></h2>
+        <p class="lead reveal">Tap any project for the full story.</p>
+
+        <div class="filters reveal" role="group" aria-label="Filter projects">
+          <button class="filter is-on" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" data-filter="product" aria-pressed="false">Product</button>
+          <button class="filter" data-filter="ml" aria-pressed="false">AI / ML</button>
+          <button class="filter" data-filter="bi" aria-pressed="false">Data &amp; BI</button>
+        </div>
+
+        <div class="projects" id="project-list">
+
+          <!-- ArivuHub (featured) -->
+          <article class="proj proj--feat reveal spot tilt" data-cat="product" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="proj__art proj__art--hub" aria-hidden="true">
+              <div class="mock">
+                <div class="mock__side"><i></i><i></i><i></i><i></i></div>
+                <div class="mock__main">
+                  <div class="mock__row"><b></b><b></b><b></b></div>
+                  <div class="mock__cal">
+                    <span></span><span class="on"></span><span></span><span></span><span class="on2"></span><span></span><span></span>
+                    <span></span><span></span><span class="on"></span><span></span><span></span><span></span><span class="on2"></span>
+                  </div>
                 </div>
+              </div>
+            </div>
+            <div class="proj__body">
+              <span class="proj__kicker">Featured · Product · Live</span>
+              <h3 class="proj__title">ArivuHub: internal exam-operations platform</h3>
+              <p class="proj__desc">Replaced spreadsheet, email and chat-based coordination between Product and Academic teams with one structured platform.</p>
+              <div class="tags"><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Supabase</span></div>
+              <div class="proj__links">
+                <a href="https://arivuhub-portfolio-demo.vercel.app/dashboard" target="_blank" rel="noopener" class="lnk">Live demo ↗</a>
+                <span class="more">Details +</span>
+              </div>
+            </div>
+            <div class="proj__detail" hidden>
+              <p>ArivuHub brings ArivuPro's whole examination workflow into one place, so nobody has to dig through five spreadsheets and a WhatsApp group to find out where a paper is.</p>
+              <h4>What it does</h4>
+              <ul>
+                <li>Exam requests and FullCalendar-based scheduling</li>
+                <li>Question-paper submission, ingestion and tracking</li>
+                <li>Paper review and approval flow</li>
+                <li>Centralised document management</li>
+                <li>Role-based access and exam status management</li>
+                <li>Reporting and a structured view of operational progress</li>
+              </ul>
+              <h4>Under the hood</h4>
+              <p>Next.js, React, TypeScript and Tailwind CSS, with Supabase Authentication, PostgreSQL and Row-Level Security (RLS), deployed on Vercel for internal use.</p>
+              <h4>My part</h4>
+              <p>Product thinking, workflow design, defining the process logic, and turning real operational problems into platform features. Now used in Mock Test Masters and Residential Rankers workflows.</p>
+            </div>
+          </article>
+
+          <!-- Drowsiness -->
+          <article class="proj reveal spot tilt" data-cat="ml" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="proj__art proj__art--eye" aria-hidden="true">
+              <div class="eye"><div class="eye__lid"></div><div class="eye__iris"></div></div>
+              <span class="scanline"></span>
+            </div>
+            <div class="proj__body">
+              <span class="proj__kicker">AI / ML · Computer vision</span>
+              <h3 class="proj__title">Driver Drowsiness Detection</h3>
+              <p class="proj__desc">A real-time system that spots a tired driver from eye tracking and facial landmarks, before it's too late.</p>
+              <div class="tags"><span>Python</span><span>OpenCV</span><span>TensorFlow</span><span>Keras</span></div>
+              <div class="proj__links">
+                <a href="https://github.com/LingeshDev/Driver-Drowsiness-Detection-Master" target="_blank" rel="noopener" class="lnk">GitHub ↗</a>
+                <span class="more">Details +</span>
+              </div>
+            </div>
+            <div class="proj__detail" hidden>
+              <p>A computer vision and deep learning project built to improve road safety by catching driver fatigue early.</p>
+              <ul>
+                <li>Real-time eye tracking and facial landmark detection with OpenCV</li>
+                <li>A Convolutional Neural Network (CNN) trained with TensorFlow/Keras to classify driver alertness from facial cues</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Customer Segmentation -->
+          <article class="proj reveal spot tilt" data-cat="ml bi" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="proj__art proj__art--dots" aria-hidden="true">
+              <svg viewBox="0 0 200 120">
+                <g class="c1"><circle cx="40" cy="30" r="5"/><circle cx="52" cy="40" r="5"/><circle cx="34" cy="46" r="5"/><circle cx="56" cy="24" r="5"/></g>
+                <g class="c2"><circle cx="110" cy="72" r="5"/><circle cx="96" cy="82" r="5"/><circle cx="118" cy="90" r="5"/><circle cx="104" cy="64" r="5"/></g>
+                <g class="c3"><circle cx="160" cy="34" r="5"/><circle cx="172" cy="46" r="5"/><circle cx="150" cy="48" r="5"/><circle cx="168" cy="24" r="5"/></g>
+              </svg>
+            </div>
+            <div class="proj__body">
+              <span class="proj__kicker">AI / ML · Data &amp; BI</span>
+              <h3 class="proj__title">Customer Segmentation Analysis</h3>
+              <p class="proj__desc">K-Means clustering on age, income and spending score, plus a Power BI dashboard that explains it.</p>
+              <div class="tags"><span>Python</span><span>Scikit-learn</span><span>K-Means</span><span>Power BI</span></div>
+              <div class="proj__links">
+                <a href="https://github.com/LingeshDev/Customer-Segmentation-Analysis" target="_blank" rel="noopener" class="lnk">GitHub ↗</a>
+                <span class="more">Details +</span>
+              </div>
+            </div>
+            <div class="proj__detail" hidden>
+              <p>A data analytics project about understanding customer behaviour and finding segments a business can act on.</p>
+              <ul>
+                <li>Data cleaning, preparation and exploratory data analysis</li>
+                <li>K-Means clustering on age, annual income and spending score</li>
+                <li>Cluster count validated with the Elbow, Silhouette and Gap Statistic methods</li>
+                <li>Interactive Power BI dashboard for demographics, spending patterns and segment insights</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- F1 -->
+          <article class="proj reveal spot tilt" data-cat="bi" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="proj__art proj__art--f1" aria-hidden="true">
+              <div class="bars"><span style="--h:90%"></span><span style="--h:62%"></span><span style="--h:74%"></span><span style="--h:40%"></span><span style="--h:55%"></span></div>
+              <div class="flag"></div>
+            </div>
+            <div class="proj__body">
+              <span class="proj__kicker">Data &amp; BI · Power BI</span>
+              <h3 class="proj__title">Formula 1 BI Dashboard</h3>
+              <p class="proj__desc">Driver and constructor performance across seasons: wins, podiums, poles and championships.</p>
+              <div class="tags"><span>Power BI</span><span>DAX</span><span>Data Modeling</span><span>Ergast API</span></div>
+              <div class="proj__links">
+                <a href="https://github.com/LingeshDev/F1-BI-Dashboard-Project" target="_blank" rel="noopener" class="lnk">GitHub ↗</a>
+                <span class="more">Details +</span>
+              </div>
+            </div>
+            <div class="proj__detail" hidden>
+              <p>Where my F1 obsession meets my day job. An interactive dashboard for comparing performance by driver, team, season and circuit.</p>
+              <ul>
+                <li>KPIs for race wins, podiums, pole positions and championships</li>
+                <li>DAX measures, data modelling and interactive filters</li>
+                <li>Data sourced from the Ergast API</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Power BI collection -->
+          <article class="proj reveal spot tilt" data-cat="bi" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="proj__art proj__art--pbi" aria-hidden="true">
+              <div class="tiles"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <b class="big">50+</b>
+            </div>
+            <div class="proj__body">
+              <span class="proj__kicker">Data &amp; BI · Collection</span>
+              <h3 class="proj__title">Power BI Business Dashboards</h3>
+              <p class="proj__desc">Sales, customer churn, HR analytics, Amazon Prime and EV analysis. Part of 50+ dashboards built.</p>
+              <div class="tags"><span>Power BI</span><span>DAX</span><span>Data Visualization</span></div>
+              <div class="proj__links">
+                <a href="https://github.com/LingeshDev/PowerBi-" target="_blank" rel="noopener" class="lnk">GitHub ↗</a>
+                <span class="more">Details +</span>
+              </div>
+            </div>
+            <div class="proj__detail" hidden>
+              <p>A collection of business dashboards built to track KPIs, spot trends and communicate insights clearly.</p>
+              <ul>
+                <li>Sales Analysis, Customer Churn, HR Analytics, Amazon Prime Performance, Electric Vehicle Analysis</li>
+                <li>Data modelling, transformation, DAX and KPI tracking</li>
+                <li>One of 50+ Power BI dashboards built across analytics and reporting use cases</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <p class="more-gh reveal">More on GitHub:
+          <a href="https://github.com/LingeshDev/FAKE-PROFILE-IDENTIFICATION-IN-SOCIAL-NETWORK" target="_blank" rel="noopener">Fake profile identification</a> ·
+          <a href="https://github.com/LingeshDev/PowerBi-/blob/main/Spotify_Dashboard.pbix" target="_blank" rel="noopener">Spotify dashboard</a> ·
+          <a href="https://github.com/LingeshDev" target="_blank" rel="noopener">everything else ↗</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section class="section" id="skills">
+      <div class="wrap">
+        <p class="tag reveal">Skills &amp; tools</p>
+        <h2 class="title reveal">My <span class="accent">toolbox</span></h2>
+
+        <div class="tabs reveal" role="tablist" aria-label="Skill groups">
+          <button role="tab" class="tab is-on" aria-selected="true" aria-controls="sk-prod" id="t-prod">Product &amp; Ops</button>
+          <button role="tab" class="tab" aria-selected="false" aria-controls="sk-data" id="t-data" tabindex="-1">Data &amp; BI</button>
+          <button role="tab" class="tab" aria-selected="false" aria-controls="sk-ml" id="t-ml" tabindex="-1">AI / ML</button>
+          <button role="tab" class="tab" aria-selected="false" aria-controls="sk-build" id="t-build" tabindex="-1">Build &amp; tools</button>
+          <button role="tab" class="tab" aria-selected="false" aria-controls="sk-soft" id="t-soft" tabindex="-1">People</button>
+        </div>
+
+        <div class="panels reveal">
+          <div class="panel is-on" role="tabpanel" id="sk-prod" aria-labelledby="t-prod">
+            <p class="panel__note">How I keep products and processes running.</p>
+            <ul class="chips">
+              <li>Product Operations</li><li>Product Management Fundamentals</li><li>Requirement Understanding</li><li>Workflow Design</li>
+              <li>Process Improvement</li><li>Quality Assurance</li><li>Stakeholder Management</li><li>Cross-functional Coordination</li>
+              <li>Operational Reporting</li><li>Project Coordination</li><li>LMS Administration</li>
+            </ul>
+          </div>
+          <div class="panel" role="tabpanel" id="sk-data" aria-labelledby="t-data" hidden>
+            <p class="panel__note">Turning rows and columns into decisions.</p>
+            <ul class="chips">
+              <li>Python</li><li>SQL</li><li>Power BI</li><li>DAX</li><li>Tableau</li><li>Excel (Advanced)</li><li>Pandas</li><li>NumPy</li>
+              <li>Seaborn</li><li>EDA</li><li>Data Cleaning</li><li>Data Modeling</li><li>Data Visualization</li><li>Dashboard Development</li>
+              <li>Statistical Analysis</li><li>A/B Testing</li>
+            </ul>
+          </div>
+          <div class="panel" role="tabpanel" id="sk-ml" aria-labelledby="t-ml" hidden>
+            <p class="panel__note">Making machines slightly less confused.</p>
+            <ul class="chips">
+              <li>Machine Learning</li><li>Deep Learning</li><li>TensorFlow</li><li>Keras</li><li>Scikit-learn</li><li>OpenCV</li>
+              <li>CNNs</li><li>Computer Vision</li><li>Feature Engineering</li><li>K-Means Clustering</li><li>Model Evaluation (Precision · Recall · F1)</li>
+            </ul>
+          </div>
+          <div class="panel" role="tabpanel" id="sk-build" aria-labelledby="t-build" hidden>
+            <p class="panel__note">What I reach for when a spreadsheet just isn't enough.</p>
+            <ul class="chips">
+              <li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li><li>PostgreSQL + RLS</li><li>Vercel</li>
+              <li>Git &amp; GitHub</li><li>REST APIs</li><li>Web Scraping</li><li>Google Colab</li><li>Jupyter Notebook</li>
+            </ul>
+          </div>
+          <div class="panel" role="tabpanel" id="sk-soft" aria-labelledby="t-soft" hidden>
+            <p class="panel__note">The stuff that doesn't fit in a requirements.txt.</p>
+            <ul class="chips">
+              <li>Problem-solving</li><li>Communication</li><li>Team Coordination</li><li>Ownership &amp; Accountability</li>
+              <li>Analytical Thinking</li><li>Independent Learning</li><li>Process Management</li><li>Adaptability</li><li>Training Interns</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EDUCATION ===== -->
+    <section class="section section--alt" id="education">
+      <div class="wrap">
+        <p class="tag reveal">Education</p>
+        <h2 class="title reveal">Still <span class="accent">learning</span>, on purpose</h2>
+
+        <div class="edu">
+          <article class="edu__card reveal spot">
+            <span class="edu__state edu__state--live"><i></i>Pursuing</span>
+            <h3>MSc in Artificial Intelligence &amp; Machine Learning</h3>
+            <p class="edu__school">Christ University, Bengaluru · Online degree</p>
+            <p class="edu__when">Apr 2026 — Apr 2028</p>
+          </article>
+          <article class="edu__card reveal spot">
+            <span class="edu__state">Graduated</span>
+            <h3>B.E. in Computer Science &amp; Engineering</h3>
+            <p class="edu__school">Dhanalakshmi Srinivasan Institute of Technology, Tiruchirappalli</p>
+            <p class="edu__when">Sep 2020 — Jun 2024 · <b>CGPA 8.08 / 10</b></p>
+          </article>
+        </div>
+
+        <h3 class="sub reveal">Certifications</h3>
+        <div class="certs">
+          <a class="cert reveal" href="https://drive.google.com/file/d/1CqFyucG2Li_cTJP7AX7WGjWk0pVPkAVj/view" target="_blank" rel="noopener">
+            <span class="cert__org">Google</span><span class="cert__name">Data Analytics Professional Certificate</span><span class="cert__go">↗</span>
+          </a>
+          <a class="cert reveal" href="https://drive.google.com/file/d/1t85BZEUlGVR7INtJMB07_9Yg1Jd0eh1-/view" target="_blank" rel="noopener">
+            <span class="cert__org">Microsoft</span><span class="cert__name">Data Analysis &amp; Visualization with Power BI</span><span class="cert__go">↗</span>
+          </a>
+          <a class="cert reveal" href="https://www.life-global.org/certificate/c3277e87-bddb-49ca-b136-424870aa60a0" target="_blank" rel="noopener">
+            <span class="cert__org">IBM</span><span class="cert__name">Data Analysis with Python</span><span class="cert__go">↗</span>
+          </a>
+          <div class="cert reveal"><span class="cert__org">Cisco</span><span class="cert__name">CCNA: Introduction to Networks</span></div>
+          <div class="cert reveal"><span class="cert__org">Edureka</span><span class="cert__name">Big Data Certification</span></div>
+          <div class="cert reveal"><span class="cert__org">Great Learning</span><span class="cert__name">Python for Data Analysis</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== JOURNEY ===== -->
+    <section class="section" id="journey">
+      <div class="wrap">
+        <p class="tag reveal">The journey so far</p>
+        <h2 class="title reveal">Trichy → Chennai → <span class="accent">Bengaluru</span></h2>
+        <p class="lead reveal">Bengaluru is where I learned that good products aren't just technology. They're processes, people, communication and showing up every day.</p>
+
+        <ol class="road" id="road">
+          <li class="reveal"><time>Sep 2020</time><h3>Started my B.E. in CSE</h3><p>Programming, problem-solving and my first "it works on my machine".</p></li>
+          <li class="reveal"><time>Mar 2024</time><h3>Data Science internship</h3><p>Churn models, EDA and explaining F1 scores to people who wanted the race kind.</p></li>
+          <li class="reveal"><time>Jun 2024</time><h3>Graduated with an 8.08 CGPA</h3><p>Plus a growing portfolio of ML and BI projects and 50+ Power BI dashboards.</p></li>
+          <li class="reveal"><time>Aug 2025</time><h3>Moved to Bengaluru, joined ArivuPro</h3><p>Product operations, LMS workflows and exam ops for 1,000+ users.</p></li>
+          <li class="reveal"><time>2025 — 26</time><h3>Built ArivuHub</h3><p>Took exam coordination out of spreadsheets and into a real platform. Turnaround dropped ~20%.</p></li>
+          <li class="reveal"><time>Apr 2026</time><h3>Started my MSc in AI &amp; ML</h3><p>Christ University. Working and studying, powered by coffee.</p></li>
+          <li class="reveal"><time>2026</time><h3>One year at ArivuPro, 10K+ network</h3><p>Now coordinating interns and owning exam operations across programmes.</p></li>
+          <li class="reveal road__next"><time>Next</time><h3>Your team?</h3><p>Product Ops, Product Analyst, APM or Business Analyst. <a href="#contact">Let's talk →</a></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== OFF THE CLOCK ===== -->
+    <section class="section section--alt" id="offline">
+      <div class="wrap">
+        <p class="tag reveal">Off the clock</p>
+        <h2 class="title reveal">When I'm not <span class="accent">shipping</span></h2>
+
+        <div class="fun">
+          <button class="fun__card reveal" data-fact="I can explain an undercut, DRS and why that pit stop was a mistake. I also built a Power BI dashboard about it, so it counts as work.">
+            <span class="fun__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V4m0 0h12l-2 4 2 4H4"/></svg></span>
+            <b>Formula 1</b><small>Tap for a fun fact</small>
+          </button>
+          <button class="fun__card reveal" data-fact="Learning guitar the honest way: one chord at a time, with the neighbours' patience as the limiting resource.">
+            <span class="fun__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg></span>
+            <b>Guitar</b><small>Tap for a fun fact</small>
+          </button>
+          <button class="fun__card reveal" data-fact="Bike rides around Bengaluru are my favourite way to discover new places. Traffic is part of the adventure.">
+            <span class="fun__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17 9 9h6l3.5 8M9 9 7 5h3"/></svg></span>
+            <b>Bike rides</b><small>Tap for a fun fact</small>
+          </button>
+          <button class="fun__card reveal" data-fact="Gaming taught me resource management, teamwork and that 'one more round' is never one more round.">
+            <span class="fun__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M16 11.5h.01M18 13.5h.01"/></svg></span>
+            <b>Gaming</b><small>Tap for a fun fact</small>
+          </button>
+          <button class="fun__card reveal" data-fact="Movies and coffee: my two main inputs. One is for stories, the other for getting through Monday.">
+            <span class="fun__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V8Zm13 1h1.5a2.5 2.5 0 0 1 0 5H17M8 2v3m4-3v3"/></svg></span>
+            <b>Movies &amp; coffee</b><small>Tap for a fun fact</small>
+          </button>
+          <button class="fun__card reveal" data-fact="I love trying new digital products just to see how they're built and why they made the choices they did. It's product research, honestly.">
+            <span class="fun__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 9 9l-7 1 5 5-1 7 6-3 6 3-1-7 5-5-7-1-3-7Z"/></svg></span>
+            <b>New tech</b><small>Tap for a fun fact</small>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section contact-sec" id="contact">
+      <div class="wrap">
+        <p class="tag reveal">Contact</p>
+        <h2 class="title title--xl reveal">Let's build something <span class="accent">useful.</span></h2>
+
+        <div class="contact">
+          <div class="contact__left reveal">
+            <div class="hire">
+              <div class="hire__top"><h3>Open to work</h3><span class="pulse"></span></div>
+              <p>Roles where I can work with cross-functional teams, understand business problems and help make product decisions:</p>
+              <ul class="hire__roles">
+                <li>Product Operations</li><li>Product Analyst</li><li>Associate Product Manager</li>
+                <li>Business Analyst</li><li>Business Operations</li><li>Data &amp; Business Analytics</li>
+              </ul>
+              <p class="hire__loc">Bengaluru · hybrid or on-site · remote welcome</p>
+            </div>
+
+            <div class="clinks">
+              <div class="clink">
+                <span class="clink__ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+                <a href="mailto:hello.lingeshdev@gmail.com" class="clink__txt"><small>Email</small>hello.lingeshdev@gmail.com</a>
+                <button class="copy" data-copy="hello.lingeshdev@gmail.com" aria-label="Copy email address">Copy</button>
+              </div>
+              <div class="clink">
+                <span class="clink__ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+                <a href="tel:+916379164104" class="clink__txt"><small>Phone</small>(+91) 6379-164-104</a>
+                <button class="copy" data-copy="+91 6379164104" aria-label="Copy phone number">Copy</button>
+              </div>
+              <a class="clink" href="https://www.linkedin.com/in/lingeshdev/" target="_blank" rel="noopener">
+                <span class="clink__ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></span>
+                <span class="clink__txt"><small>LinkedIn · 10K+ network</small>linkedin.com/in/lingeshdev</span>
+                <span class="clink__go">↗</span>
               </a>
-              <a href="https://linkedin.com/in/lingeshdev/" target="_blank" rel="noopener" class="contact-link">
-                <span class="contact-link__icon">💼</span>
-                <div class="contact-link__info">
-                  <span class="contact-link__label">LinkedIn · 10K+ followers</span>
-                  <span class="contact-link__val">linkedin.com/in/lingeshdev</span>
-                </div>
-              </a>
-              <a href="https://github.com/LingeshDev" target="_blank" rel="noopener" class="contact-link">
-                <span class="contact-link__icon">🐙</span>
-                <div class="contact-link__info">
-                  <span class="contact-link__label">GitHub</span>
-                  <span class="contact-link__val">github.com/LingeshDev</span>
-                </div>
-              </a>
-              <a href="tel:+916379164104" class="contact-link">
-                <span class="contact-link__icon">📱</span>
-                <div class="contact-link__info">
-                  <span class="contact-link__label">Phone</span>
-                  <span class="contact-link__val">(+91) 6379-164-104</span>
-                </div>
+              <a class="clink" href="https://github.com/LingeshDev" target="_blank" rel="noopener">
+                <span class="clink__ic"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5V18a3.4 3.4 0 0 0-1-2.6c3.2-.4 6.5-1.6 6.5-7A5.4 5.4 0 0 0 19 4.8 5 5 0 0 0 19 1s-1.2-.4-4 1.5a13.4 13.4 0 0 0-7 0C5.2.6 4 1 4 1a5 5 0 0 0 0 3.8 5.4 5.4 0 0 0-1.5 3.7c0 5.4 3.3 6.6 6.5 7A3.4 3.4 0 0 0 8 18v3.5"/></svg></span>
+                <span class="clink__txt"><small>GitHub</small>github.com/LingeshDev</span>
+                <span class="clink__go">↗</span>
               </a>
             </div>
           </div>
 
-          <!-- Right: Form -->
-          <div class="contact-form-wrap">
-            <h3 class="contact-form-wrap__title">Send a message</h3>
-            <p class="contact-form-wrap__sub">Recruiter, collaborator, or just curious — I read every message.</p>
+          <div class="form-box reveal">
+            <h3>Drop me a message</h3>
+            <p class="form-box__sub">Recruiter, collaborator or just curious. I read every message and reply within a day.</p>
 
-            <form action="https://formspree.io/f/mlgpkeaw" method="POST" class="contact-form" id="contact-form">
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-group__label" for="name">Your Name</label>
-                  <input class="form-group__input" type="text" id="name" name="name" placeholder="Your name" required/>
+            <form action="https://formspree.io/f/mlgpkeaw" method="POST" id="contact-form" novalidate>
+              <div class="frow">
+                <div class="field">
+                  <input id="name" name="name" type="text" placeholder=" " autocomplete="name" required/>
+                  <label for="name">Your name</label>
                 </div>
-                <div class="form-group">
-                  <label class="form-group__label" for="company">Company</label>
-                  <input class="form-group__input" type="text" id="company" name="company" placeholder="Optional"/>
+                <div class="field">
+                  <input id="company" name="company" type="text" placeholder=" " autocomplete="organization"/>
+                  <label for="company">Company (optional)</label>
                 </div>
               </div>
-              <div class="form-group">
-                <label class="form-group__label" for="email">Email Address</label>
-                <input class="form-group__input" type="email" id="email" name="email" placeholder="your@email.com" required/>
+              <div class="field">
+                <input id="email" name="email" type="email" placeholder=" " autocomplete="email" required/>
+                <label for="email">Email address</label>
               </div>
-              <div class="form-group">
-                <label class="form-group__label" for="reason">Reason for Reaching Out</label>
-                <select class="form-group__input form-group__select" id="reason" name="reason">
-                  <option value="" disabled selected>Select a reason</option>
-                  <option>Job Opportunity — Full Time</option>
-                  <option>Job Opportunity — Contract / Freelance</option>
-                  <option>Collaboration on a Project</option>
-                  <option>Power BI / Dashboard Work</option>
-                  <option>Data Analysis Project</option>
-                  <option>Just saying hi</option>
-                </select>
+
+              <fieldset class="reasons">
+                <legend>What's this about?</legend>
+                <label><input type="radio" name="reason" value="Full-time role" checked/><span>Full-time role</span></label>
+                <label><input type="radio" name="reason" value="Contract / freelance"/><span>Contract</span></label>
+                <label><input type="radio" name="reason" value="Collaboration"/><span>Collaboration</span></label>
+                <label><input type="radio" name="reason" value="Just saying hi"/><span>Just saying hi</span></label>
+              </fieldset>
+
+              <div class="field">
+                <textarea id="message" name="message" rows="5" placeholder=" " required></textarea>
+                <label for="message">Your message</label>
               </div>
-              <div class="form-group">
-                <label class="form-group__label" for="message">Message</label>
-                <textarea class="form-group__input form-group__textarea" id="message" name="message" placeholder="Tell me about the role or project..." required></textarea>
-              </div>
-              <button type="submit" class="btn btn--primary btn--full" id="form-submit">
-                Send Message →
+              <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+
+              <button type="submit" class="btn btn--primary btn--full" id="send">
+                <span class="send__txt">Send message</span><span class="arr">→</span>
               </button>
-              <p class="contact-form-wrap__note">Typically responds within 24 hours · Bengaluru, India (IST)</p>
+              <p class="form-box__note">Usually replies within 24 hours · Bengaluru (IST)</p>
             </form>
           </div>
-
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- ========== FOOTER ========== -->
-  <footer class="footer">
-    <div class="container footer__inner">
-      <div class="footer__logo">Lingesh<em>Dev</em></div>
-      <p class="footer__copy">© 2025 Lingeshwaran G · Bengaluru, India · Open to opportunities</p>
-      <div class="footer__links">
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <a href="#top" class="logo">Lingesh<em>Dev</em></a>
+      <p>© 2026 Lingeshwaran G · Bengaluru, India<br><small>Built with HTML, CSS, a little JavaScript and a lot of coffee.</small></p>
+      <div class="foot__links">
+        <a href="https://www.linkedin.com/in/lingeshdev/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/LingeshDev" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://linkedin.com/in/lingeshdev/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="assets/Lingeshwaran_G_CV.pdf" target="_blank" rel="noopener">CV</a>
         <a href="mailto:hello.lingeshdev@gmail.com">Email</a>
       </div>
     </div>
   </footer>
+
+  <!-- Floating mobile CTA + back to top -->
+  <a href="#contact" class="fab" id="fab">Let's talk</a>
+  <a href="#top" class="totop" id="totop" aria-label="Back to top">↑</a>
+
+  <!-- ===== MODALS ===== -->
+  <div class="modal" id="tldr" role="dialog" aria-modal="true" aria-labelledby="tldr-title" hidden>
+    <div class="modal__bg" data-close></div>
+    <div class="modal__box">
+      <button class="modal__x" data-close aria-label="Close">×</button>
+      <p class="tag">For busy recruiters</p>
+      <h3 id="tldr-title" class="modal__title">Lingeshwaran in 30 seconds</h3>
+      <ul class="tldr">
+        <li><b>Now</b>Product Management Assistant at ArivuPro, Bengaluru (Aug 2025 to present)</li>
+        <li><b>Impact</b>LMS and exam workflows for 1,000+ users · ~20% faster turnaround · built ArivuHub</li>
+        <li><b>Skills</b>Product ops, workflow design, Python, SQL, Power BI, ML, Next.js + Supabase</li>
+        <li><b>Education</b>MSc AI &amp; ML, Christ University (pursuing) · B.E. CSE, CGPA 8.08</li>
+        <li><b>Looking for</b>Product Ops, Product Analyst, APM, Business Analyst, Business Ops</li>
+      </ul>
+      <div class="modal__actions">
+        <a href="assets/Lingeshwaran_G_CV.pdf" target="_blank" rel="noopener" class="btn btn--primary">Download CV</a>
+        <a href="#contact" class="btn btn--ghost" data-close>Contact me</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="pmodal" role="dialog" aria-modal="true" aria-labelledby="pm-title" hidden>
+    <div class="modal__bg" data-close></div>
+    <div class="modal__box modal__box--wide">
+      <button class="modal__x" data-close aria-label="Close">×</button>
+      <p class="tag" id="pm-kicker"></p>
+      <h3 class="modal__title" id="pm-title"></h3>
+      <div class="pm__body" id="pm-body"></div>
+      <div class="tags" id="pm-tags"></div>
+      <div class="modal__actions" id="pm-links"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="sent" role="dialog" aria-modal="true" aria-labelledby="sent-title" hidden>
+    <div class="modal__bg" data-close></div>
+    <div class="modal__box modal__box--center">
+      <div class="check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="m15 27 7 7 15-16"/></svg></div>
+      <h3 id="sent-title" class="modal__title">Message sent!</h3>
+      <p>Thanks for reaching out. I'll get back to you within 24 hours, probably sooner.</p>
+      <button class="btn btn--primary" data-close>Awesome</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="assets/js/main.js"></script>
 </body>
