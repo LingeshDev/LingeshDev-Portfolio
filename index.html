@@ -79,7 +79,7 @@
     <section class="hero" id="top">
       <div class="glow" aria-hidden="true"></div>
 
-      <p class="hero__kicker" data-in>Lingeshwaran G <span>—</span> Product &amp; Data</p>
+      <p class="hero__kicker" data-in>Lingeshwaran G</p>
 
       <h1 class="hero__title" data-split>
         I turn messy workflows into <em>products people actually use.</em>
@@ -87,7 +87,7 @@
 
       <div class="hero__foot">
         <p class="hero__intro" data-in>
-          Product Management Assistant at ArivuPro. Studying AI&nbsp;&amp;&nbsp;ML at Christ University.
+          Studying AI&nbsp;&amp;&nbsp;ML at Christ University (online).
           Somewhere between product, operations and data, based in Bengaluru.
         </p>
         <div class="hero__cta" data-in>
@@ -97,7 +97,7 @@
       </div>
 
       <div class="hero__bar" data-in>
-        <span><span class="dot"></span>Open to Product &amp; Analytics roles</span>
+        <span><span class="dot"></span>Open to AI/ML, product &amp; data roles</span>
         <a href="#about" class="hero__scroll">Scroll <span aria-hidden="true">↓</span></a>
       </div>
     </section>
@@ -155,19 +155,25 @@
     <section class="sec" id="work">
       <p class="label" data-reveal><span>03</span>Selected work</p>
       <div class="sec__body">
+        <article class="feature" data-reveal>
+          <p class="feature__tag">Flagship product · live at ArivuPro</p>
+          <h3 class="feature__title">ArivuHub</h3>
+          <p class="feature__lead">Not a side project: the product ArivuPro now runs its test series on. I designed and built it end to end, and today the team uses it every day to <em>track, update and evaluate</em>, all in one place.</p>
+          <ul class="feature__does">
+            <li><b>Tracking</b><span>Every paper, request and deadline, with status visible to every team.</span></li>
+            <li><b>Updates</b><span>Scheduling, documents and approvals that used to live in spreadsheets and email.</span></li>
+            <li><b>AI evaluation</b><span>AI-assisted evaluation built into the workflow.</span></li>
+          </ul>
+          <div class="feature__foot">
+            <span class="feature__stack">Next.js · React · TypeScript · Tailwind · Supabase</span>
+            <a class="btn" href="https://arivuhub-portfolio-demo.vercel.app/dashboard" target="_blank" rel="noopener"><span>See the demo</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
         <ul class="work" id="work-list">
           <li data-reveal>
-            <a class="work__item" href="https://arivuhub-portfolio-demo.vercel.app/dashboard" target="_blank" rel="noopener" data-preview="hub">
+            <a class="work__item" href="https://github.com/LingeshDev/Driver-Drowsiness-Detection-Master" target="_blank" rel="noopener">
               <span class="work__n">01</span>
-              <span class="work__title">ArivuHub</span>
-              <span class="work__desc">Internal operations platform that replaced spreadsheet and email workflows between teams.</span>
-              <span class="work__meta">Next.js · TypeScript · Supabase</span>
-              <span class="work__go">Live <span aria-hidden="true">↗</span></span>
-            </a>
-          </li>
-          <li data-reveal>
-            <a class="work__item" href="https://github.com/LingeshDev/Driver-Drowsiness-Detection-Master" target="_blank" rel="noopener" data-preview="eye">
-              <span class="work__n">02</span>
               <span class="work__title">Driver Drowsiness Detection</span>
               <span class="work__desc">Real-time computer vision that spots a tired driver from eye tracking and a CNN.</span>
               <span class="work__meta">Python · OpenCV · TensorFlow</span>
@@ -175,8 +181,8 @@
             </a>
           </li>
           <li data-reveal>
-            <a class="work__item" href="https://github.com/LingeshDev/Customer-Segmentation-Analysis" target="_blank" rel="noopener" data-preview="seg">
-              <span class="work__n">03</span>
+            <a class="work__item" href="https://github.com/LingeshDev/Customer-Segmentation-Analysis" target="_blank" rel="noopener">
+              <span class="work__n">02</span>
               <span class="work__title">Customer Segmentation</span>
               <span class="work__desc">K-Means clustering on customer behaviour, explained in an interactive Power BI dashboard.</span>
               <span class="work__meta">Scikit-learn · Power BI</span>
@@ -184,8 +190,8 @@
             </a>
           </li>
           <li data-reveal>
-            <a class="work__item" href="https://github.com/LingeshDev/F1-BI-Dashboard-Project" target="_blank" rel="noopener" data-preview="f1">
-              <span class="work__n">04</span>
+            <a class="work__item" href="https://github.com/LingeshDev/F1-BI-Dashboard-Project" target="_blank" rel="noopener">
+              <span class="work__n">03</span>
               <span class="work__title">Formula 1 Dashboard</span>
               <span class="work__desc">Driver and constructor performance across seasons, built with DAX and the Ergast API.</span>
               <span class="work__meta">Power BI · DAX</span>
@@ -193,8 +199,8 @@
             </a>
           </li>
           <li data-reveal>
-            <a class="work__item" href="https://github.com/LingeshDev/PowerBi-" target="_blank" rel="noopener" data-preview="bi">
-              <span class="work__n">05</span>
+            <a class="work__item" href="https://github.com/LingeshDev/PowerBi-" target="_blank" rel="noopener">
+              <span class="work__n">04</span>
               <span class="work__title">Business Dashboards</span>
               <span class="work__desc">Sales, churn, HR, Amazon Prime and EV analysis. A few of the 50+ I've built.</span>
               <span class="work__meta">Power BI</span>
@@ -210,20 +216,21 @@
     <section class="sec" id="skills">
       <p class="label" data-reveal><span>04</span>What I work with</p>
       <div class="sec__body">
-        <div class="skills">
-          <div data-reveal>
-            <h3>Product</h3>
-            <ul><li>Product operations</li><li>Workflow design</li><li>Requirement analysis</li><li>Stakeholder management</li><li>Process improvement</li><li>Quality assurance</li></ul>
+        <div class="skills" data-reveal>
+          <div class="drift drift--l">
+            <span class="drift__label">Product</span>
+            <div class="drift__win"><div class="drift__track"><div><span>Product operations</span><i>·</i><span>Workflow design</span><i>·</i><span>Requirement analysis</span><i>·</i><span>Stakeholder management</span><i>·</i><span>Process improvement</span><i>·</i><span>Quality assurance</span><i>·</i></div><div aria-hidden="true"><span>Product operations</span><i>·</i><span>Workflow design</span><i>·</i><span>Requirement analysis</span><i>·</i><span>Stakeholder management</span><i>·</i><span>Process improvement</span><i>·</i><span>Quality assurance</span><i>·</i></div></div></div>
           </div>
-          <div data-reveal>
-            <h3>Data</h3>
-            <ul><li>Python &amp; SQL</li><li>Power BI &amp; DAX</li><li>Excel &amp; Tableau</li><li>Pandas &amp; NumPy</li><li>EDA &amp; statistics</li><li>A/B testing</li></ul>
+          <div class="drift drift--r">
+            <span class="drift__label">Data</span>
+            <div class="drift__win"><div class="drift__track"><div><span>Python</span><i>·</i><span>SQL</span><i>·</i><span>Power BI &amp; DAX</span><i>·</i><span>Excel</span><i>·</i><span>Tableau</span><i>·</i><span>Pandas</span><i>·</i><span>NumPy</span><i>·</i><span>EDA</span><i>·</i><span>A/B testing</span><i>·</i></div><div aria-hidden="true"><span>Python</span><i>·</i><span>SQL</span><i>·</i><span>Power BI &amp; DAX</span><i>·</i><span>Excel</span><i>·</i><span>Tableau</span><i>·</i><span>Pandas</span><i>·</i><span>NumPy</span><i>·</i><span>EDA</span><i>·</i><span>A/B testing</span><i>·</i></div></div></div>
           </div>
-          <div data-reveal>
-            <h3>AI &amp; build</h3>
-            <ul><li>Scikit-learn</li><li>TensorFlow &amp; Keras</li><li>OpenCV &amp; CNNs</li><li>Next.js &amp; React</li><li>TypeScript</li><li>Supabase</li></ul>
+          <div class="drift drift--l">
+            <span class="drift__label">AI &amp; build</span>
+            <div class="drift__win"><div class="drift__track"><div><span>Scikit-learn</span><i>·</i><span>TensorFlow</span><i>·</i><span>Keras</span><i>·</i><span>OpenCV</span><i>·</i><span>CNNs</span><i>·</i><span>Next.js</span><i>·</i><span>React</span><i>·</i><span>TypeScript</span><i>·</i><span>Supabase</span><i>·</i></div><div aria-hidden="true"><span>Scikit-learn</span><i>·</i><span>TensorFlow</span><i>·</i><span>Keras</span><i>·</i><span>OpenCV</span><i>·</i><span>CNNs</span><i>·</i><span>Next.js</span><i>·</i><span>React</span><i>·</i><span>TypeScript</span><i>·</i><span>Supabase</span><i>·</i></div></div></div>
           </div>
         </div>
+        <p class="hint">Hover a line to pause it.</p>
       </div>
     </section>
 
@@ -287,7 +294,7 @@
         <p class="life" data-reveal>
           When I'm not working, I'm watching
           <span class="nw"><button class="note" data-note="I'll happily explain an undercut. I also built a dashboard about it, so technically it's work.">Formula&nbsp;1</button>,</span>
-          <button class="note" data-note="Aviation nerd. Give me an airport fence and I'll tell you if that's an A320 or a 737 before it lands.">plane&nbsp;spotting</button>,
+          <span class="nw"><button class="note" data-note="Aviation nerd. Give me an airport fence and I'll tell you if that's an A320 or a 737 before it lands.">plane&nbsp;spotting</button>,</span>
           out on
           <button class="note" data-note="Best way to find new corners of the city. Traffic included at no extra cost.">bike&nbsp;rides</button>
           around Bengaluru,
@@ -297,6 +304,11 @@
           <button class="note" data-note="Good stories, ideally with a twist I didn't see coming.">movie</button>
           and my third
           <span class="nw"><button class="note" data-note="Running on it right now, to be honest.">coffee</button>.</span>
+          Weekends mean
+          <button class="note" data-note="One chord at a time. My neighbours are very patient people.">guitar</button>
+          practice and trying every new
+          <button class="note" data-note="I sign up for new apps just to see how they onboard people. It's research. Mostly.">app</button>
+          just to see how it was built.
         </p>
         <p class="hint" data-reveal>Hover or tap the underlined words.</p>
       </div>
@@ -316,7 +328,7 @@
 
       <div class="contact__grid">
         <div class="contact__left" data-reveal>
-          <p class="contact__lead">Hiring for product, operations or analytics? Have a project, or just want to say hi? I reply within a day.</p>
+          <p class="contact__lead">Open to <b>AI/ML</b>, <b>product</b> and <b>data analyst</b> roles, on the technical or the product side. Have a project, or just want to say hi? I reply within a day.</p>
           <a class="mail" href="mailto:hello.lingeshdev@gmail.com">hello.lingeshdev<wbr>@gmail.com</a>
           <button class="copy" id="copy" data-copy="hello.lingeshdev@gmail.com">Copy email</button>
 
