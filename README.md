@@ -15,7 +15,7 @@ assets/js/main.js       menu, scroll effects, project pop-ups, skill tabs, conta
 assets/Lingeshwaran_G_CV.pdf   downloadable CV
 ```
 
-Sections: Hero · About · Now · Experience · Projects · Skills · Education & certifications · Journey · Off the clock · Contact.
+Sections: Hero · About · Experience · Selected work · Skills · Education & certifications · Journey · Off the clock · Contact. Light/dark switch in the top bar (remembered per visitor).
 
 The contact form posts to Formspree (`https://formspree.io/f/mlgpkeaw`) without reloading the page.
 
@@ -32,5 +32,5 @@ Then open http://localhost:8080.
 Everything is plain HTML in `index.html`. To change:
 
 - **CV:** replace `assets/Lingeshwaran_G_CV.pdf` (keep the same file name).
-- **"Now" section:** edit the cards under `id="now"` and the "Updated" date.
-- **Projects:** each project is an `<article class="proj">`. The hidden `.proj__detail` block is what shows in the pop-up.
+- **Off the clock:** each underlined word is a `<button class="note" data-note="...">`; the data-note text is the pop-up.
+- **Projects:** each project is an `<li>` in the Selected work list (`id="work-list"`).

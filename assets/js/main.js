@@ -44,6 +44,24 @@
   });
   requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
 
+  /* ---------- Light / dark theme (remembered) ---------- */
+  const themeBtn = $('#theme');
+  const themeTxt = $('.theme__txt', themeBtn);
+  const syncTheme = () => {
+    const light = document.documentElement.dataset.theme === 'light';
+    themeTxt.textContent = light ? 'Dark' : 'Light';
+    themeBtn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    $('meta[name="theme-color"]').setAttribute('content', light ? '#f1eee8' : '#0c0c0d');
+  };
+  themeBtn.addEventListener('click', () => {
+    const light = document.documentElement.dataset.theme !== 'light';
+    if (light) document.documentElement.dataset.theme = 'light';
+    else delete document.documentElement.dataset.theme;
+    try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch { /* storage blocked */ }
+    syncTheme();
+  });
+  syncTheme();
+
   /* Hero glow drifts gently with the pointer */
   const glow = $('.glow');
   if (fine && !reduced) {
@@ -156,36 +174,6 @@
     row.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', String(open));
   }));
-
-  /* ---------- Work: preview follows the cursor (desktop) ---------- */
-  const peek = $('#peek');
-  if (fine && getComputedStyle(peek).display !== 'none') {
-    const cards = $$('.peek__card', peek);
-    let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y, running = false, current = -1;
-    const loop = () => {
-      x += (tx - x) * 0.14;
-      y += (ty - y) * 0.14;
-      peek.style.transform = `translate(${x + 36}px, ${y - 120}px)`;
-      if (running) requestAnimationFrame(loop);
-    };
-    const list = $('#work-list');
-    list.addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
-    list.addEventListener('pointerenter', e => {
-      x = tx = e.clientX; y = ty = e.clientY;
-      peek.classList.add('show');
-      if (!running) { running = true; loop(); }
-    });
-    list.addEventListener('pointerleave', () => { peek.classList.remove('show'); running = false; });
-    $$('.work__item', list).forEach(item => item.addEventListener('pointerenter', () => {
-      const next = cards.findIndex(c => c.dataset.p === item.dataset.preview);
-      cards.forEach((c, i) => {
-        c.classList.toggle('on', i === next);
-        c.classList.toggle('up', current >= 0 && i === current && i !== next);
-        if (i !== next && i !== current) c.classList.remove('up');
-      });
-      current = next;
-    }));
-  }
 
   /* ---------- Off the clock: notes (hover on desktop, tap on phone) ---------- */
   const notes = $$('.note');

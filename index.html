@@ -19,6 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="assets/css/styles.css"/>
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 
   <script type="application/ld+json">
   {
@@ -52,6 +53,7 @@
       <a href="#contact">Contact</a>
     </nav>
     <span class="nav__time"><span class="dot"></span>Bengaluru <span class="clock" data-clock>--:--</span></span>
+    <button class="theme" id="theme" aria-label="Switch to light theme"><span class="theme__dot" aria-hidden="true"></span><span class="theme__txt">Light</span></button>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">
       <span class="menu-btn__txt">Menu</span><span class="menu-btn__txt">Close</span>
     </button>
@@ -202,16 +204,6 @@
         </ul>
       </div>
 
-      <!-- Hover preview that follows the cursor (desktop only) -->
-      <div class="peek" id="peek" aria-hidden="true">
-        <div class="peek__in">
-          <div class="peek__card" data-p="hub"><b>ArivuHub</b><span class="pk-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-          <div class="peek__card" data-p="eye"><b>Drowsiness</b><svg viewBox="0 0 120 60"><path d="M4 30C30 4 90 4 116 30 90 56 30 56 4 30Z"/><circle cx="60" cy="30" r="12"/></svg></div>
-          <div class="peek__card" data-p="seg"><b>Segments</b><svg viewBox="0 0 120 60"><g><circle cx="24" cy="20" r="4"/><circle cx="34" cy="28" r="4"/><circle cx="20" cy="32" r="4"/></g><g><circle cx="62" cy="40" r="4"/><circle cx="72" cy="46" r="4"/><circle cx="56" cy="50" r="4"/></g><g><circle cx="96" cy="16" r="4"/><circle cx="104" cy="26" r="4"/><circle cx="92" cy="28" r="4"/></g></svg></div>
-          <div class="peek__card" data-p="f1"><b>Formula 1</b><span class="pk-check"></span></div>
-          <div class="peek__card" data-p="bi"><b>Dashboards</b><span class="pk-bars"><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:55%"></i><i style="--h:90%"></i><i style="--h:65%"></i></span></div>
-        </div>
-      </div>
     </section>
 
     <!-- ========== SKILLS ========== -->
@@ -250,15 +242,24 @@
           </li>
         </ol>
 
-        <h3 class="minor" data-reveal>Certifications</h3>
-        <ul class="certs" data-reveal>
-          <li><a href="https://drive.google.com/file/d/1CqFyucG2Li_cTJP7AX7WGjWk0pVPkAVj/view" target="_blank" rel="noopener">Google Data Analytics <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://drive.google.com/file/d/1t85BZEUlGVR7INtJMB07_9Yg1Jd0eh1-/view" target="_blank" rel="noopener">Microsoft Power BI <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://www.life-global.org/certificate/c3277e87-bddb-49ca-b136-424870aa60a0" target="_blank" rel="noopener">IBM Data Analysis with Python <span aria-hidden="true">↗</span></a></li>
-          <li>Cisco CCNA: Introduction to Networks</li>
-          <li>Edureka Big Data</li>
-          <li>Great Learning Python for Data Analysis</li>
-        </ul>
+        <div class="certs" data-reveal>
+          <div>
+            <h3 class="minor">Certifications <span>· verified</span></h3>
+            <ul>
+              <li><a href="https://drive.google.com/file/d/1CqFyucG2Li_cTJP7AX7WGjWk0pVPkAVj/view" target="_blank" rel="noopener">Google Data Analytics <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://drive.google.com/file/d/1t85BZEUlGVR7INtJMB07_9Yg1Jd0eh1-/view" target="_blank" rel="noopener">Microsoft Power BI <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://www.life-global.org/certificate/c3277e87-bddb-49ca-b136-424870aa60a0" target="_blank" rel="noopener">IBM Data Analysis with Python <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="minor">Also completed</h3>
+            <ul>
+              <li>Cisco CCNA: Introduction to Networks</li>
+              <li>Edureka Big Data</li>
+              <li>Great Learning Python for Data Analysis</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -286,13 +287,13 @@
         <p class="life" data-reveal>
           When I'm not working, I'm watching
           <span class="nw"><button class="note" data-note="I'll happily explain an undercut. I also built a dashboard about it, so technically it's work.">Formula&nbsp;1</button>,</span>
-          learning
-          <span class="nw"><button class="note" data-note="One chord at a time. My neighbours are very patient people.">guitar</button>,</span>
+          <button class="note" data-note="Aviation nerd. Give me an airport fence and I'll tell you if that's an A320 or a 737 before it lands.">plane&nbsp;spotting</button>,
           out on
-          <button class="note" data-note="Best way to find new corners of the city. Traffic included at no extra cost.">bike rides</button>
+          <button class="note" data-note="Best way to find new corners of the city. Traffic included at no extra cost.">bike&nbsp;rides</button>
           around Bengaluru,
           <span class="nw"><button class="note" data-note="Taught me teamwork, and that 'one more round' is never one more round.">gaming</button>,</span>
-          or somewhere between a
+          <button class="note" data-note="I describe the idea, Claude writes it, Codex reviews it, and I take full credit. Teamwork.">vibe&nbsp;coding</button>
+          with Claude and Codex, or somewhere between a
           <button class="note" data-note="Good stories, ideally with a twist I didn't see coming.">movie</button>
           and my third
           <span class="nw"><button class="note" data-note="Running on it right now, to be honest.">coffee</button>.</span>
